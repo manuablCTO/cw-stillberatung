@@ -27,15 +27,15 @@ const trust = [
 
     <div class="hero-copy container-page relative">
       <div class="max-w-[640px] text-white">
-        <h1 class="type-hero text-white" data-reveal>
+        <h1 class="type-hero text-white">
           Dein Baby.<br />Dein Gefühl.<br />Euer Glück.
         </h1>
-        <p class="type-sub mt-5 max-w-[34ch] text-white/90" data-reveal style="--reveal-delay:100ms">
+        <p class="type-sub mt-3 max-w-[34ch] text-white/90 lg:mt-5">
           Zertifizierte Stillberaterin mit Fokus auf ganzheitliche Beratung.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-delay:180ms">
-          <a href="#kontakt" class="btn bg-milk text-ink hover:bg-linen">Kontaktiere mich <Icon name="arrow-right" class="size-4" /></a>
-          <a href="#ueber-mich" class="btn text-white ring-1 ring-white/60 ring-inset hover:bg-white/10">Über mich</a>
+        <div class="mt-5 flex gap-3 lg:mt-8">
+          <a href="#kontakt" class="btn flex-1 whitespace-nowrap bg-milk px-3 text-ink hover:bg-linen sm:flex-none sm:px-6">Kontaktiere mich <Icon name="arrow-right" class="hidden size-4 min-[400px]:block" /></a>
+          <a href="#ueber-mich" class="btn flex-1 whitespace-nowrap px-3 text-white sm:flex-none sm:px-6 ring-1 ring-white/60 ring-inset hover:bg-white/10">Über mich</a>
         </div>
       </div>
     </div>
@@ -57,37 +57,52 @@ const trust = [
 </section>
 
 <style>
-  /* Handy: Foto komplett (quadratisch) unter dem Header, Text darunter */
-  .hero-stage { padding-top: 5.75rem; }
+  /* Handy: alles im ersten Bildschirm. Foto füllt den Platz zwischen Header und Text. */
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 560px;
+    max-height: 1000px;
+    padding-top: 5.5rem;
+  }
   .hero-photo {
     position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    flex: 1 1 auto;
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   }
-  .hero-photo :global(img) { object-fit: cover; }
-  .hero-shade { background: rgb(26 34 30 / 0.22); }
-  .hero-copy { margin-top: -3rem; padding-bottom: 3.5rem; }
+  .hero-photo :global(picture), .hero-photo :global(img) { display: block; height: 100%; width: 100%; }
+  /* Fokus zwischen Gesicht und Baby an der Brust */
+  .hero-photo :global(img) { object-fit: cover; object-position: 55% 68%; }
+  .hero-shade { background: rgb(26 34 30 / 0.15); }
+  .hero-copy { flex: none; padding-top: 0.25rem; padding-bottom: 1.5rem; }
+  .hero-copy :global(h1) { font-size: clamp(2rem, min(9.5vw, 5.4svh), 2.75rem); }
+  .hero-copy :global(.type-sub) { font-size: 1.0625rem; }
 
   /* Desktop: Foto in voller Höhe rechts, läuft nach links ins Dunkle aus */
   @media (min-width: 1024px) {
     .hero-stage {
-      padding-top: 0;
-      min-height: min(94vh, 980px);
-      display: flex;
+      flex-direction: row;
       align-items: center;
+      height: min(100svh, 980px);
+      min-height: 620px;
+      padding-top: 0;
     }
     .hero-photo {
       position: absolute;
       inset-block: 0;
       right: 0;
-      width: auto;
+      aspect-ratio: 1 / 1;
       height: 100%;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
       mask-image: linear-gradient(to right, transparent 0%, #000 32%);
     }
-    .hero-shade { background: rgb(26 34 30 / 0.18); }
-    .hero-copy { margin-top: 0; padding-block: 8rem 5rem; }
+    .hero-photo :global(img) { object-position: center; }
+    .hero-shade { background: rgb(26 34 30 / 0.12); }
+    .hero-copy { padding-block: 6rem 2rem; }
+    .hero-copy :global(h1) { font-size: clamp(3rem, 5.2vw, 4.5rem); }
+    .hero-copy :global(.type-sub) { font-size: 1.375rem; }
   }
 </style>
