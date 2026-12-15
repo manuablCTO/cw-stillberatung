@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
-<section id="kontakt" class="section bg-milk">
+<section id="kontakt" class="section bg-mist">
   <div class="container-page">
     <div class="mx-auto max-w-2xl text-center" data-reveal>
       <p class="type-eyebrow text-ink/80">Kontakt aufnehmen</p>
@@ -17,13 +17,13 @@ import { site } from '../data/site';
         <span class="font-heading text-xl font-medium tracking-[-0.02em]">Anrufen</span>
         <span class="type-small opacity-80">{site.phoneDisplay}</span>
       </a>
-      <a href={`mailto:${site.email}`} class="contact-tile bg-linen hover:bg-[#e5dbcd]">
+      <a href={`mailto:${site.email}`} class="contact-tile bg-milk hover:bg-linen">
         <Icon name="envelope-simple" class="size-7" />
         <span class="font-heading text-xl font-medium tracking-[-0.02em]">E-Mail</span>
         <span class="type-small break-all text-ink-soft">{site.email}</span>
       </a>
       <div class="flex flex-col gap-2">
-        <a href={site.whatsappHref} target="_blank" rel="noopener" class="contact-tile flex-1 bg-mist hover:bg-[#cdd8c6]">
+        <a href={site.whatsappHref} target="_blank" rel="noopener" class="contact-tile flex-1 bg-rose hover:bg-[#d2b9c1]">
           <Icon name="whatsapp-logo" class="size-7" />
           <span class="font-heading text-xl font-medium tracking-[-0.02em]">WhatsApp</span>
           <span class="type-small text-ink-soft">Nachricht schreiben</span>
@@ -35,7 +35,7 @@ import { site } from '../data/site';
     </div>
 
     <!-- Formular -->
-    <div class="mx-auto mt-16 max-w-2xl rounded-[2rem] bg-linen p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
+    <div class="mx-auto mt-16 max-w-2xl rounded-[2rem] bg-milk p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
       <h3 class="type-h3">Oder nutze das Kontaktformular</h3>
       <form id="contact-form" class="mt-8 grid gap-5" novalidate data-key={site.web3formsKey}>
         <input type="hidden" name="subject" value="Neue Anfrage über cw-stillberatung.de" />
@@ -101,7 +101,7 @@ import { site } from '../data/site';
   .field input, .field textarea {
     width: 100%;
     border-radius: 0.875rem;
-    background: var(--color-milk);
+    background: color-mix(in srgb, var(--color-linen) 55%, white);
     border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
     padding: 0.75rem 1rem;
     font-size: 1rem; /* verhindert Zoom auf iOS */

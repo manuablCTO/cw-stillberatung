@@ -6,7 +6,7 @@ import { site, nav } from '../data/site';
 <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
   <div
     id="site-header"
-    class="mx-auto grid max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl bg-milk/80 px-3 py-2.5 ring-1 ring-ink/5 backdrop-blur-xl transition-shadow duration-300 sm:gap-6 sm:px-5 sm:py-3"
+    class="mx-auto grid max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl bg-milk/85 px-3 py-2.5 ring-1 ring-ink/5 backdrop-blur-xl transition-shadow duration-300 sm:gap-6 sm:px-5 sm:py-3"
   >
     <!-- Links: Logo -->
     <a href="/#start" class="flex shrink-0 items-center rounded-lg text-ink" aria-label="CW Stillberatung, zur Startseite">
@@ -25,7 +25,7 @@ import { site, nav } from '../data/site';
         <a href={`mailto:${site.email}`} class="quick-btn" aria-label={`E-Mail an ${site.email}`}>
           <Icon name="envelope-simple" class="size-4" /><span class="hidden md:inline">E-Mail</span>
         </a>
-        <a href={site.whatsappHref} class="quick-btn bg-mist" target="_blank" rel="noopener" aria-label="WhatsApp Nachricht schreiben">
+        <a href={site.whatsappHref} class="quick-btn quick-ink" target="_blank" rel="noopener" aria-label="WhatsApp Nachricht schreiben">
           <Icon name="whatsapp-logo" class="size-4" /><span class="hidden md:inline">WhatsApp</span>
         </a>
       </div>
@@ -107,7 +107,8 @@ import { site, nav } from '../data/site';
   }
   .quick-btn:hover { background: color-mix(in srgb, var(--color-ink) 10%, var(--color-linen)); }
   .quick-btn:active { transform: scale(0.96); }
-  .quick-btn.bg-mist { background: var(--color-mist); }
+  .quick-btn.quick-ink { background: var(--color-ink); color: var(--color-milk); }
+  .quick-btn.quick-ink:hover { background: #2a3730; }
 
   .menu-item {
     opacity: 0;

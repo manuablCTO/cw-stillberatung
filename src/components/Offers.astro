@@ -27,16 +27,16 @@ const offers = [
   },
 ];
 ---
-<section id="angebote" class="section bg-milk pt-0 sm:pt-0 lg:pt-0">
+<section id="angebote" class="section bg-sage">
   <div class="container-page">
     <div class="max-w-2xl" data-reveal>
       <p class="type-eyebrow text-ink/80">Meine Angebote</p>
       <h2 class="type-h2 mt-4">Begleitung für jede Phase eurer Stillzeit</h2>
-      <p class="type-body mt-5 text-ink-soft">Online oder bei dir zuhause. Jede Beratung ist individuell und richtet sich nach dem, was du gerade brauchst.</p>
+      <p class="type-body mt-5 text-ink">Online oder bei dir zuhause. Jede Beratung ist individuell und richtet sich nach dem, was du gerade brauchst.</p>
     </div>
     <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5">
       {offers.map((o, i) => (
-        <li class="group rounded-3xl bg-linen/60 p-6 ring-1 ring-ink/5 transition-colors duration-300 hover:bg-linen sm:p-8" data-reveal style={`--reveal-delay:${(i % 2) * 100}ms`}>
+        <li class="group rounded-3xl bg-milk p-6 transition-transform duration-500 ease-soft hover:-translate-y-1 sm:p-8" data-reveal style={`--reveal-delay:${(i % 2) * 100}ms`}>
           <div class="flex items-center justify-between">
             <span class="flex size-12 items-center justify-center rounded-2xl bg-mist text-ink">
               <Icon name={o.icon} class="size-6" />

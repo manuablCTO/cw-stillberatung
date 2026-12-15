@@ -13,7 +13,7 @@ const payments = [
   { icon: 'money', label: 'Barzahlung' },
 ];
 ---
-<section id="preise" class="section bg-milk">
+<section id="preise" class="section bg-linen">
   <div class="container-page">
     <div class="max-w-2xl" data-reveal>
       <p class="type-eyebrow text-ink/80">Preise & Ablauf</p>
@@ -22,7 +22,7 @@ const payments = [
 
     <div class="mt-12 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
       <!-- Preis -->
-      <div class="flex flex-col rounded-[2rem] bg-linen p-7 sm:p-10" data-reveal>
+      <div class="flex flex-col rounded-[2rem] bg-milk p-7 sm:p-10" data-reveal>
         <p class="type-eyebrow text-ink/80">Honorar</p>
         <p class="mt-4 flex items-baseline gap-2">
           <span class="type-hero">{site.price}</span>
@@ -32,14 +32,14 @@ const payments = [
           <li class="flex items-center gap-2"><Icon name="video-camera" class="size-5 text-ink" />Online per Video</li>
           <li class="flex items-center gap-2"><Icon name="house" class="size-5 text-ink" />Hausbesuch bei dir zuhause</li>
         </ul>
-        <div class="type-small mt-6 rounded-2xl bg-milk/70 p-4 text-ink-soft">
+        <div class="type-small mt-6 rounded-2xl bg-mist p-4 text-ink-soft">
           <strong class="font-medium text-ink">Hinweis zur Krankenkasse:</strong> Gesetzliche Krankenkassen übernehmen die Kosten in der Regel nicht automatisch. Du erhältst eine Rechnung, die du für Gesundheitsbudgets oder Kulanzleistungen einreichen kannst.
         </div>
         <div class="mt-auto pt-8">
           <p class="type-eyebrow text-ink/80">Zahlungsarten</p>
           <ul class="mt-3 flex flex-wrap gap-2">
             {payments.map((p) => (
-              <li class="type-small inline-flex items-center gap-2 rounded-full bg-milk px-3 py-1.5"><Icon name={p.icon} class="size-4" />{p.label}</li>
+              <li class="type-small inline-flex items-center gap-2 rounded-full bg-linen px-3 py-1.5"><Icon name={p.icon} class="size-4" />{p.label}</li>
             ))}
           </ul>
         </div>
@@ -52,7 +52,7 @@ const payments = [
           {steps.map((s, i) => (
             <li class="relative flex gap-5 px-2 pb-8 last:pb-0 sm:px-4">
               {i < steps.length - 1 && <span class="absolute top-12 bottom-0 left-[1.875rem] w-px bg-ink/15 sm:left-[2.375rem]" aria-hidden="true"></span>}
-              <span class="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full bg-mist text-ink">
+              <span class="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full bg-rose text-ink">
                 <Icon name={s.icon} class="size-5" />
               </span>
               <div class="pt-1">

@@ -9,10 +9,10 @@ const facts = [
 ];
 ---
 <!-- TODO: Text ist ein Entwurf auf Basis des Briefings, mit Clara abstimmen -->
-<section id="ueber-mich" class="section bg-mist">
+<section id="ueber-mich" class="section bg-milk">
   <div class="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
     <div class="relative" data-reveal>
-      <PhotoPlaceholder label="Porträt Clara Weiland" tone="rose" class="aspect-[4/5] w-full rounded-[2rem]" />
+      <PhotoPlaceholder label="Porträt Clara Weiland" tone="mist" class="aspect-[4/5] w-full rounded-[2rem]" />
     </div>
     <div data-reveal style="--reveal-delay:120ms">
       <p class="type-eyebrow text-ink/80">Über mich</p>
@@ -28,8 +28,8 @@ const facts = [
       </div>
       <ul class="mt-8 grid gap-3">
         {facts.map((f) => (
-          <li class="flex items-start gap-3 rounded-2xl bg-milk/70 p-4">
-            <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-rose/60"><Icon name={f.icon} class="size-5" /></span>
+          <li class="flex items-start gap-3 rounded-2xl bg-mist p-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-milk"><Icon name={f.icon} class="size-5" /></span>
             <span class="type-small pt-1.5">{f.text}</span>
           </li>
         ))}
