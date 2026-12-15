@@ -1,35 +1,141 @@
 ---
 import Icon from './Icon.astro';
+
+const benefits = [
+  { area: 'a', icon: 'drop', title: 'Nahrung', text: 'Genau passend für dein Baby, jeden Tag neu.' },
+  { area: 'b', icon: 'shield-check', title: 'Schutz', text: 'Abwehrstoffe aus deiner Milch.' },
+  { area: 'c', icon: 'hand-heart', title: 'Nähe', text: 'Haut an Haut, dein Herzschlag, dein Geruch.' },
+  { area: 'd', icon: 'plant', title: 'Entwicklung', text: 'Begleitet dein Baby beim Wachsen.' },
+];
 ---
 <section id="warum-stillen" class="section bg-milk">
-  <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-20">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16">
     <div data-reveal>
       <p class="type-eyebrow text-ink/80">Warum Stillen?</p>
-      <h2 class="type-h2 mt-4 max-w-[16ch]">Nähe, die nährt. Ohne Druck.</h2>
-      <!-- TODO: Zitat ist ein Entwurf, von Clara freigeben lassen -->
-      <figure class="mt-10 rounded-3xl border border-sage bg-mist p-6 sm:p-8">
-        <Icon name="quotes" class="size-8 text-sage" />
-        <blockquote class="type-sub mt-4">
-          „Jeder Tropfen zählt. Und jede Mutter, die ihren eigenen Weg geht, macht es richtig.“
-        </blockquote>
-        <figcaption class="type-small mt-4 text-ink-soft">Clara Weiland</figcaption>
-      </figure>
+      <h2 class="type-h2 mt-4 max-w-[16ch]">Nähe, die nährt.</h2>
+      <div class="mt-8 space-y-5">
+        <p class="type-body">
+          Dein Körper kann etwas Erstaunliches. Er bildet genau die Milch, die dein Baby gerade braucht, und passt sie immer wieder neu an. Sie nährt, stärkt die Abwehr und unterstützt die Entwicklung. Studien zeigen außerdem, dass Stillen das Risiko für manche Erkrankungen im späteren Leben senken kann.
+        </p>
+        <p class="type-body">
+          Und Stillen ist mehr als Essen. Haut an Haut, dein Herzschlag, dein Geruch: Bei jeder Mahlzeit spürt dein Baby, dass es sicher ist. So legt ihr ganz nebenbei einen guten Grundstein für seinen Start ins Leben.
+        </p>
+        <p class="type-body">
+          Gleichzeitig weiß ich aus eigener Erfahrung, dass Stillen nicht immer leicht ist. Bei mir gibt es kein richtig oder falsch, sondern euren Weg. <strong class="font-semibold">Jede Mahlzeit zählt.</strong>
+        </p>
+      </div>
     </div>
-    <div class="space-y-6 lg:pt-12" data-reveal style="--reveal-delay:120ms">
-      <p class="type-body">
-        Muttermilch passt sich deinem Baby an, Mahlzeit für Mahlzeit. Sie schützt, sie beruhigt und sie ist immer dabei. Stillen ist dabei mehr als Ernährung: Es ist Nähe, Trost und ein gemeinsamer Rhythmus, den ihr zusammen findet.
-      </p>
-      <p class="type-body">
-        Gleichzeitig weiß ich aus eigener Erfahrung, dass Stillen nicht immer leicht ist. Schmerzen, Unsicherheit, zu viel oder zu wenig Milch, schlaflose Nächte. Das alles darf da sein.
-      </p>
-      <p class="type-body">
-        Deshalb geht es bei mir nicht um „richtig“ oder „falsch“. Ob voll stillen, teilweise stillen, abpumpen oder Fläschchen: Ich unterstütze dich dabei, den Weg zu finden, der zu dir, deinem Baby und eurem Alltag passt.
-      </p>
-      <ul class="grid gap-3 pt-2 sm:grid-cols-2">
-        {['Ohne schlechtes Gewissen', 'Auf Augenhöhe', 'Bindungsorientiert', 'Realistisch im Alltag'].map((x) => (
-          <li class="type-small flex items-center gap-2"><span class="size-1.5 rounded-full bg-sage" aria-hidden="true"></span>{x}</li>
+
+    <figure class="milk-viz rounded-[2rem] bg-mist p-5 sm:p-8" data-reveal data-milk style="--reveal-delay:120ms">
+      <div class="milk-grid">
+        <div class="milk-drop" aria-hidden="true">
+          <svg viewBox="0 0 200 260" class="h-full w-auto">
+            <defs>
+              <clipPath id="drop-clip">
+                <path d="M100 8C100 8 22 104 22 166a78 78 0 0 0 156 0C178 104 100 8 100 8Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#drop-clip)">
+              <rect width="200" height="260" fill="#F9F5F0" />
+              <g class="milk-fill">
+                <g class="milk-wave milk-wave-back">
+                  <path d="M0 18 Q25 6 50 18 T100 18 T150 18 T200 18 T250 18 T300 18 T350 18 T400 18 V300 H0Z" fill="#A4B29E" opacity=".45" />
+                </g>
+                <g class="milk-wave milk-wave-front">
+                  <path d="M0 22 Q25 34 50 22 T100 22 T150 22 T200 22 T250 22 T300 22 T350 22 T400 22 V300 H0Z" fill="#A4B29E" />
+                </g>
+              </g>
+              <path class="milk-heart" d="M100 196c-2 0-30-17-30-36a15 15 0 0 1 30-5a15 15 0 0 1 30 5c0 19-28 36-30 36Z" fill="#F9F5F0" />
+            </g>
+            <path d="M100 8C100 8 22 104 22 166a78 78 0 0 0 156 0C178 104 100 8 100 8Z" fill="none" stroke="#35443C" stroke-width="2" />
+          </svg>
+        </div>
+        {benefits.map((b, i) => (
+          <div class={`milk-chip chip-${b.area}`} style={`--i:${i}`}>
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-mist">
+              <Icon name={b.icon} class="size-5 text-ink" />
+            </span>
+            <div>
+              <p class="font-semibold leading-6">{b.title}</p>
+              <p class="type-small text-ink-soft">{b.text}</p>
+            </div>
+          </div>
         ))}
-      </ul>
-    </div>
+      </div>
+      <figcaption class="sr-only">Muttermilch gibt deinem Baby Nahrung, Schutz, Nähe und begleitet seine Entwicklung.</figcaption>
+    </figure>
   </div>
 </section>
+
+<style>
+  .milk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'drop drop'
+      'a b'
+      'c d';
+    gap: 0.75rem;
+  }
+  .milk-drop { grid-area: drop; display: flex; justify-content: center; height: 13rem; margin-block: 0.5rem 1rem; }
+  .chip-a { grid-area: a; }
+  .chip-b { grid-area: b; }
+  .chip-c { grid-area: c; }
+  .chip-d { grid-area: d; }
+
+  .milk-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: 1.25rem;
+    background: var(--color-milk);
+    padding: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .milk-grid {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-areas:
+        'a drop b'
+        'c drop d';
+      gap: 1rem 1.25rem;
+    }
+    .milk-drop { height: 15rem; margin: 0; align-self: center; }
+  }
+
+  /* Welle: steigt beim Einblenden, bewegt sich danach ruhig seitwärts */
+  .milk-fill { transform: translateY(250px); }
+  .milk-wave { animation: milk-wave 7s linear infinite; }
+  .milk-wave-back { animation-duration: 11s; animation-direction: reverse; }
+  @keyframes milk-wave { to { transform: translateX(-200px); } }
+  .milk-heart { opacity: 0; transform-origin: 100px 175px; transform: scale(0.7); }
+
+  :global(.js) [data-milk] .milk-chip { opacity: 0; transform: translateY(16px); }
+
+  [data-milk]:global(.is-visible) .milk-fill {
+    transform: translateY(118px);
+    transition: transform 2200ms var(--ease-soft) 300ms;
+  }
+  [data-milk]:global(.is-visible) .milk-heart {
+    opacity: 1;
+    transform: none;
+    transition: opacity 800ms var(--ease-soft) 1700ms, transform 800ms var(--ease-soft) 1700ms;
+  }
+  :global(.js) [data-milk]:global(.is-visible) .milk-chip {
+    opacity: 1;
+    transform: none;
+    transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft);
+    transition-delay: calc(700ms + var(--i) * 150ms);
+  }
+
+  /* Ohne JS: Endzustand zeigen */
+  :global(html:not(.js)) .milk-fill { transform: translateY(118px); }
+  :global(html:not(.js)) .milk-heart { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .milk-wave { animation: none; }
+    .milk-fill, [data-milk]:global(.is-visible) .milk-fill { transform: translateY(118px); transition: none; }
+    .milk-heart, [data-milk]:global(.is-visible) .milk-heart { opacity: 1; transform: none; transition: none; }
+    :global(.js) [data-milk] .milk-chip { transform: none; }
+  }
+</style>
