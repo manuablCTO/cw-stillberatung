@@ -13,36 +13,37 @@ const photos: { img?: ImageMetadata; pos?: string; tone: string }[] = [
 
 // Zeilen: [Text, Schnitt] oder Foto-Index als Zahl
 type Part = [string, 'th' | 'bd' | 'mark'] | number;
-const lines: Part[][] = [
-  [['Es gibt', 'th'], 0, ['nicht', 'bd']],
+const lines: (Part[] | 'strip')[] = [
+  [['Es gibt', 'th'], ['nicht', 'bd']],
   [['den einen', 'bd']],
-  [['richtigen', 'th'], 1, ['Weg.', 'bd']],
+  [['richtigen', 'th'], ['Weg.', 'bd']],
   [['Es gibt', 'th'], ['euren.', 'mark']],
-  [2, ['Und ich', 'th'], ['begleite', 'bd']],
+  'strip',
+  [['Und ich', 'th'], ['begleite', 'bd']],
   [['euch dabei, ihn', 'th']],
-  [['mit', 'th'], ['Ruhe', 'bd'], 3, ['und', 'th']],
-  [['Vertrauen', 'bd'], 4],
+  [['mit', 'th'], ['Ruhe', 'bd'], ['und', 'th']],
+  [['Vertrauen', 'bd']],
   [['zu finden.', 'th']],
 ];
 ---
 <section class="haltung-sec bg-milk" aria-label="Meine Haltung">
   <div class="container-page flex justify-center">
     <p class="haltung" data-words>
-      {lines.map((line) => (
+      {lines.map((line) => line === 'strip' ? (
+        <span class="line strip" aria-hidden="true">
+          {photos.map((ph) => (
+            <span class={`snap ${ph.tone}`}>
+              {ph.img && <Image src={ph.img} alt="" widths={[120, 240]} sizes="6rem" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />}
+            </span>
+          ))}
+        </span>
+      ) : (
         <span class="line">
           {line.map((part, i) => (
             <>
-              {typeof part === 'number' ? (
-                <span class={`snap ${photos[part].tone}`} aria-hidden="true">
-                  {photos[part].img && (
-                    <Image src={photos[part].img!} alt="" widths={[120, 240]} sizes="6rem" class="size-full object-cover" style={photos[part].pos ? `object-position:${photos[part].pos}` : undefined} />
-                  )}
-                </span>
-              ) : (
-                part[0].split(' ').map((w, j, arr) => (
-                  <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
-                ))
-              )}
+              {typeof part === 'number' ? null : part[0].split(' ').map((w, j, arr) => (
+                <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
+              ))}
               {i < line.length - 1 ? ' ' : ''}
             </>
           ))}
@@ -59,12 +60,14 @@ const lines: Part[][] = [
     width: min(100%, 9.6em);
     font-family: var(--font-heading);
     /* Ganzer Satz passt immer auf einen Bildschirm: Größe nach Breite UND Höhe begrenzt */
-    font-size: clamp(1.6rem, min(7.6vw, 7.2svh), 5.6rem);
-    line-height: 1.04;
+    font-size: clamp(1.6rem, min(9vw, 5.8svh), 5.4rem);
+    line-height: 1.16;
     letter-spacing: -0.04em;
     text-align: center;
   }
   .line { display: block; }
+  .strip { display: flex; justify-content: center; gap: 0.2em; margin-block: 0.32em 0.4em; }
+  .strip .snap { width: 0.74em; height: 0.74em; }
   .th { font-weight: 220; }
   .bd { font-weight: 750; }
   .mark {
