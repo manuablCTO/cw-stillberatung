@@ -1,11 +1,116 @@
 ---
-const text = 'Es gibt nicht den einen richtigen Weg. Es gibt euren. Und ich begleite euch dabei, ihn mit Ruhe und Vertrauen zu finden.';
-const words = text.split(' ');
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import claraStill from '../assets/images/hero-clara.jpg';
+
+// Zeilen der Haltung: w = Schnitt (thin/bold), a = Ausrichtung, accent = Salbei-Unterstreichung
+const lines = [
+  { t: 'Es gibt nicht', w: 'thin', a: 'start' },
+  { t: 'den einen richtigen Weg.', w: 'bold', a: 'end' },
+  { t: 'Es gibt euren.', w: 'bold', a: 'center', accent: true },
+  { t: 'Und ich begleite euch dabei,', w: 'thin', a: 'start', small: true },
+  { t: 'ihn mit Ruhe', w: 'bold', a: 'end' },
+  { t: 'und Vertrauen zu finden.', w: 'thin', a: 'center' },
+];
+
+// Kleine private Fotos (TODO: echte Fotos von Clara einsetzen, img: import …)
+const photos: { img?: ImageMetadata; alt?: string; pos?: string; tone: string }[] = [
+  { img: claraStill, alt: 'Clara mit ihrem Kind', pos: '55% 35%', tone: 'bg-mist' },
+  { tone: 'bg-rose/60' },
+  { tone: 'bg-linen' },
+  { tone: 'bg-sage/60' },
+  { tone: 'bg-mist' },
+];
 ---
-<section class="bg-milk py-24 sm:py-32 lg:py-40" aria-label="Meine Haltung">
-  <div class="container-page">
-    <p class="type-h1 mx-auto max-w-[22ch] text-center" data-words>
-      {words.map((w, i) => (<><span class="word">{w}</span>{i < words.length - 1 ? ' ' : ''}</>))}
+<section class="tagline relative overflow-hidden bg-milk py-20 sm:py-28 lg:py-40" aria-label="Meine Haltung">
+  <div class="photos photos-top container-page" aria-hidden="true">
+    {photos.slice(0, 2).map((p, i) => (
+      <figure class={`snap snap-${i + 1} ${p.tone}`} data-reveal style={`--reveal-delay:${i * 90}ms`}>
+        {p.img ? <Image src={p.img} alt="" widths={[240, 400]} sizes="12rem" class="size-full object-cover" style={p.pos ? `object-position:${p.pos}` : undefined} /> : <span class="ph"><Logo variant="mark" class="w-1/2 text-ink/15" title="" /><span>Foto folgt</span></span>}
+      </figure>
+    ))}
+  </div>
+
+  <div class="container-page relative z-10">
+    <p class="mx-auto flex max-w-3xl flex-col gap-1 sm:gap-2" data-words>
+      {lines.map((l) => (
+        <span class:list={['line', `w-${l.w}`, `a-${l.a}`, { small: l.small, accent: l.accent }]}>
+          {l.t.split(' ').map((w, i, arr) => (<><span class="word">{w}</span>{i < arr.length - 1 ? ' ' : ''}</>))}
+        </span>
+      ))}
     </p>
   </div>
+
+  <div class="photos photos-bottom container-page" aria-hidden="true">
+    {photos.slice(2).map((p, i) => (
+      <figure class={`snap snap-${i + 3} ${p.tone}`} data-reveal style={`--reveal-delay:${(i + 2) * 90}ms`}>
+        {p.img ? <Image src={p.img} alt="" widths={[240, 400]} sizes="12rem" class="size-full object-cover" /> : <span class="ph"><Logo variant="mark" class="w-1/2 text-ink/15" title="" /><span>Foto folgt</span></span>}
+      </figure>
+    ))}
+  </div>
 </section>
+
+<style>
+  .line {
+    display: block;
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-size: clamp(2.1rem, 7.4vw, 5rem);
+    text-wrap: balance;
+  }
+  .w-thin { font-weight: 250; }
+  .w-bold { font-weight: 700; }
+  .small { font-size: clamp(1.35rem, 4.2vw, 2.4rem); letter-spacing: -0.02em; margin-block: 0.6em 0.15em; }
+  .a-start { text-align: left; }
+  .a-end { text-align: right; }
+  .a-center { text-align: center; }
+  .accent .word:last-child {
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-sage) 55%, transparent) 62%, color-mix(in srgb, var(--color-sage) 55%, transparent) 92%, transparent 92%);
+    padding-inline: 0.06em;
+  }
+
+  /* Fotos: mobil als gestaffelte Reihe über und unter dem Text */
+  .photos { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem; }
+  .photos-top { margin-bottom: 2.5rem; }
+  .photos-bottom { margin-top: 2.5rem; align-items: flex-start; }
+  .snap {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 4px solid var(--color-milk);
+    box-shadow: 0 18px 40px -22px rgb(53 68 60 / 0.45);
+    width: 6.5rem;
+    aspect-ratio: 4 / 5;
+    rotate: var(--r, 0deg);
+  }
+  .snap :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ph { white-space: nowrap; display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(53 68 60 / 0.55); }
+  .snap-1 { --r: -5deg; width: 7rem; }
+  .snap-2 { --r: 4deg; width: 5.5rem; margin-bottom: 1.5rem; }
+  .snap-3 { --r: 3deg; width: 5.5rem; }
+  .snap-4 { --r: -3deg; width: 6.5rem; margin-top: 1.25rem; }
+  .snap-5 { --r: 5deg; width: 5rem; }
+
+  /* Desktop: Fotos frei um den Text verteilt */
+  @media (min-width: 1024px) {
+    .photos { display: contents; }
+    .snap { position: absolute; z-index: 0; }
+    .snap-1 { top: 9%; left: 5%; width: 9.5rem; }
+    .snap-2 { top: 7%; right: 8%; width: 7.5rem; margin: 0; }
+    .snap-3 { top: 44%; left: 2.5%; width: 7rem; }
+    .snap-4 { bottom: 9%; right: 4%; width: 9rem; margin: 0; }
+    .snap-5 { bottom: 6%; left: 14%; width: 6.5rem; }
+  }
+  @media (min-width: 1440px) {
+    .snap-1 { left: 9%; }
+    .snap-3 { left: 6%; }
+    .snap-4 { right: 8%; }
+    .snap-2 { right: 12%; }
+  }
+
+  /* Fotos kommen mit leichter Drehung herein */
+  :global(.js) .snap[data-reveal] { transform: translateY(24px) scale(0.92); }
+  :global(.js) .snap[data-reveal]:global(.is-visible) { transform: none; }
+</style>
