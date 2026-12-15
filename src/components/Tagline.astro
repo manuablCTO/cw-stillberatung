@@ -25,7 +25,7 @@ const lines: Part[][] = [
   [['zu finden.', 'th']],
 ];
 ---
-<section class="bg-milk py-24 sm:py-32 lg:py-40" aria-label="Meine Haltung">
+<section class="haltung-sec bg-milk" aria-label="Meine Haltung">
   <div class="container-page flex justify-center">
     <p class="haltung" data-words>
       {lines.map((line) => (
@@ -53,10 +53,13 @@ const lines: Part[][] = [
 </section>
 
 <style>
+  .haltung-sec { display: flex; align-items: center; min-height: 100svh; padding-block: calc(7rem + 3svh) 6svh; }
+  .haltung-sec > div { width: 100%; }
   .haltung {
     width: min(100%, 9.6em);
     font-family: var(--font-heading);
-    font-size: clamp(2.2rem, 7.6vw, 5.6rem);
+    /* Ganzer Satz passt immer auf einen Bildschirm: Größe nach Breite UND Höhe begrenzt */
+    font-size: clamp(1.6rem, min(7.6vw, 7.2svh), 5.6rem);
     line-height: 1.04;
     letter-spacing: -0.04em;
     text-align: center;

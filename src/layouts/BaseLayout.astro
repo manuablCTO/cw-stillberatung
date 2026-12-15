@@ -96,7 +96,7 @@ const schema = {
       if (blocks.length && !reduced) {
         let ticking = false;
         const update = () => {
-          const line = window.innerHeight * 0.72;
+          const line = window.innerHeight * 0.9;
           blocks.forEach((block) => {
             block.querySelectorAll<HTMLElement>('.word').forEach((w) => {
               w.classList.toggle('is-on', w.getBoundingClientRect().top < line);
