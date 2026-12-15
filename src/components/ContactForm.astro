@@ -17,10 +17,10 @@ import { site } from '../data/site';
         <span class="font-heading text-xl font-medium tracking-[-0.02em]">Anrufen</span>
         <span class="type-small opacity-80">{site.phoneDisplay}</span>
       </a>
-      <a href={`mailto:${site.email}`} class="contact-tile bg-milk hover:bg-linen">
+      <a href="#formular" class="contact-tile bg-milk hover:bg-linen">
         <Icon name="envelope-simple" class="size-7" />
         <span class="font-heading text-xl font-medium tracking-[-0.02em]">E-Mail</span>
-        <span class="type-small break-all text-ink-soft">{site.email}</span>
+        <span class="type-small text-ink-soft">Zum Kontaktformular</span>
       </a>
       <div class="flex flex-col gap-2">
         <a href={site.whatsappHref} target="_blank" rel="noopener" class="contact-tile flex-1 bg-rose hover:bg-[#d2b9c1]">
@@ -29,14 +29,15 @@ import { site } from '../data/site';
           <span class="type-small text-ink-soft">Nachricht schreiben</span>
         </a>
         <p class="type-small px-2 text-left text-xs leading-snug text-ink-soft">
-          Hinweis: Bei WhatsApp werden Daten an Meta übertragen. Sensible Gesundheitsdaten teilst du besser telefonisch oder per E-Mail.
+          Hinweis: Bei WhatsApp werden Daten an Meta übertragen. Sensible Gesundheitsdaten teilst du besser telefonisch oder über das Kontaktformular.
         </p>
       </div>
     </div>
 
     <!-- Formular -->
-    <div class="mx-auto mt-16 max-w-2xl rounded-[2rem] bg-milk p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
-      <h3 class="type-h3">Oder nutze das Kontaktformular</h3>
+    <div id="formular" class="mx-auto mt-16 max-w-2xl scroll-mt-28 rounded-[2rem] bg-milk p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
+      <h3 class="type-h3">Schreib mir eine Nachricht</h3>
+      <p class="type-small mt-2 text-ink-soft">Erzähl mir in deinen eigenen Worten, worum es geht. Ich antworte dir per E-Mail.</p>
       <form id="contact-form" class="mt-8 grid gap-5" novalidate data-key={site.web3formsKey}>
         <input type="hidden" name="subject" value="Neue Anfrage über cw-stillberatung.de" />
         <input type="hidden" name="from_name" value="CW Stillberatung Website" />

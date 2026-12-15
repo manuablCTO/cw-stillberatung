@@ -22,7 +22,7 @@ import { site, nav } from '../data/site';
         <a href={site.phoneHref} class="quick-btn" aria-label={`Anrufen: ${site.phoneDisplay}`}>
           <Icon name="phone" class="size-4" /><span class="hidden md:inline">Anrufen</span>
         </a>
-        <a href={`mailto:${site.email}`} class="quick-btn" aria-label={`E-Mail an ${site.email}`}>
+        <a href="/#formular" class="quick-btn" aria-label="E-Mail über das Kontaktformular schreiben">
           <Icon name="envelope-simple" class="size-4" /><span class="hidden md:inline">E-Mail</span>
         </a>
         <a href={site.whatsappHref} class="quick-btn quick-ink" target="_blank" rel="noopener" aria-label="WhatsApp Nachricht schreiben">
@@ -40,10 +40,7 @@ import { site, nav } from '../data/site';
       aria-expanded="false"
       aria-controls="menu-panel"
     >
-      <span class="relative block h-3 w-5" aria-hidden="true">
-        <span class="absolute inset-x-0 top-0 h-[1.5px] rounded bg-current"></span>
-        <span class="absolute inset-x-0 bottom-0 h-[1.5px] rounded bg-current"></span>
-      </span>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 </header>
@@ -53,35 +50,47 @@ import { site, nav } from '../data/site';
   <div id="menu-backdrop" class="absolute inset-0 bg-ink/30 opacity-0 backdrop-blur-sm transition-opacity duration-500"></div>
   <nav
     id="menu-panel"
-    class="absolute inset-y-0 right-0 flex w-full max-w-md translate-x-full flex-col overflow-y-auto bg-milk/95 backdrop-blur-xl transition-transform duration-500 ease-soft"
+    class="absolute inset-y-0 right-0 flex w-full max-w-md translate-x-full flex-col overflow-y-auto bg-milk/95 backdrop-blur-xl transition-[translate] duration-500 ease-soft"
     aria-label="Hauptnavigation"
     role="dialog"
     aria-modal="true"
   >
-    <div class="flex items-center justify-between px-6 pt-6 pb-2">
-      <Logo variant="horizontal" class="h-9 w-auto text-ink" />
-      <button id="menu-close" type="button" class="flex size-11 items-center justify-center rounded-full transition-colors duration-300 hover:bg-ink/5" aria-label="Menü schließen">
-        <Icon name="x" class="size-6" />
+    <div class="flex items-center justify-between px-6 pt-5 pb-2">
+      <a href="/#start" class="menu-link flex flex-col items-center text-ink" aria-label="CW Stillberatung, zur Startseite">
+        <Logo variant="mark" class="h-8 w-auto" title="CW Stillberatung" />
+        <span class="mt-1 text-[0.625rem] leading-none font-medium tracking-[0.18em] uppercase" aria-hidden="true">Stillberatung</span>
+      </a>
+      <button id="menu-close" type="button" class="close-btn" aria-label="Menü schließen">
+        <span class="burger is-x" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
+
     <ul class="flex flex-col px-6 pt-6">
       {nav.map((item, i) => (
         <li class="menu-item" style={`--i:${i}`}>
-          <a href={item.href} class="menu-link flex items-center justify-between border-b border-ink/10 py-4 font-heading text-2xl font-medium tracking-[-0.02em]">
-            {item.label}
-            <Icon name="arrow-right" class="size-5 opacity-40" />
+          <a href={item.href} data-section={item.href.split('#')[1]} class="menu-link group flex items-center gap-4 border-b border-ink/10 py-3.5">
+            <span class="w-6 text-xs font-medium tabular-nums text-ink/50">{String(i + 1).padStart(2, '0')}</span>
+            <span class="flex-1 font-heading text-2xl font-medium tracking-[-0.02em] transition-transform duration-300 ease-soft group-hover:translate-x-1">{item.label}</span>
+            <span class="menu-dot" aria-hidden="true"></span>
+            <Icon name="arrow-right" class="size-5 opacity-40 transition-opacity duration-300 group-hover:opacity-100" />
           </a>
         </li>
       ))}
     </ul>
-    <div class="mt-auto space-y-3 px-6 pt-10 pb-8">
-      <p class="type-eyebrow text-ink/80">Direkt erreichbar</p>
-      <a href={site.phoneHref} class="btn-primary w-full"><Icon name="phone" class="size-5" />Anrufen</a>
-      <div class="grid grid-cols-2 gap-3">
-        <a href={`mailto:${site.email}`} class="btn-secondary"><Icon name="envelope-simple" class="size-5" />E-Mail</a>
-        <a href={site.whatsappHref} target="_blank" rel="noopener" class="btn-whatsapp"><Icon name="whatsapp-logo" class="size-5" />WhatsApp</a>
+
+    <div class="menu-item mt-auto px-6 pt-10 pb-8" style={`--i:${nav.length}`}>
+      <div class="rounded-3xl bg-mist p-5">
+        <p class="font-heading text-lg font-medium tracking-[-0.02em]">Lass uns reden.</p>
+        <p class="type-small mt-1 text-ink-soft">Das 10 Minuten Erstgespräch ist kostenlos. In St.&nbsp;Ingbert, Saarbrücken und online.</p>
+        <div class="mt-4 grid gap-2.5">
+          <a href={site.phoneHref} class="menu-link btn-primary w-full"><Icon name="phone" class="size-5" />Anrufen</a>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="/#formular" class="menu-link btn-secondary"><Icon name="envelope-simple" class="size-5" />E-Mail</a>
+            <a href={site.whatsappHref} target="_blank" rel="noopener" class="btn-whatsapp menu-wa"><Icon name="whatsapp-logo" class="size-5" />WhatsApp</a>
+          </div>
+        </div>
       </div>
-      <p class="type-small flex gap-4 pt-4 text-ink/80">
+      <p class="type-small flex gap-4 pt-5 text-ink/80">
         <a href="/impressum" class="underline-offset-4 hover:underline">Impressum</a>
         <a href="/datenschutz" class="underline-offset-4 hover:underline">Datenschutz</a>
       </p>
@@ -110,6 +119,29 @@ import { site, nav } from '../data/site';
   .quick-btn.quick-ink { background: var(--color-ink); color: var(--color-milk); }
   .quick-btn.quick-ink:hover { background: #2a3730; }
 
+  .burger { position: relative; display: block; width: 1.25rem; height: 0.875rem; }
+  .burger span {
+    position: absolute; right: 0; height: 1.5px; width: 100%; border-radius: 2px; background: currentColor;
+    transition: transform 400ms var(--ease-soft), width 400ms var(--ease-soft), opacity 300ms var(--ease-soft);
+  }
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: calc(50% - 0.75px); width: 65%; }
+  .burger span:nth-child(3) { bottom: 0; }
+  #menu-open:hover .burger span:nth-child(2) { width: 100%; }
+  .burger.is-x span:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
+  .burger.is-x span:nth-child(2) { opacity: 0; }
+  .burger.is-x span:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
+  .close-btn {
+    display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+    background: var(--color-mist); transition: background-color 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+  }
+  .close-btn:hover { background: var(--color-sage); }
+  .close-btn:active { transform: scale(0.96); }
+  .menu-wa { background-color: var(--color-milk); }
+  .menu-wa:hover { background-color: var(--color-linen); }
+  .menu-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-sage); opacity: 0; transform: scale(0.4); transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft); }
+  .menu-link[aria-current='true'] .menu-dot { opacity: 1; transform: none; }
+
   .menu-item {
     opacity: 0;
     transform: translateY(24px);
@@ -123,7 +155,7 @@ import { site, nav } from '../data/site';
   }
   :global(#menu.is-open) { pointer-events: auto; }
   :global(#menu.is-open) #menu-backdrop { opacity: 1; }
-  :global(#menu.is-open) #menu-panel { transform: none; }
+  :global(#menu.is-open) #menu-panel { translate: 0 0; }
   @media (prefers-reduced-motion: reduce) {
     .menu-item, #menu-panel, #menu-backdrop { transition-duration: 1ms !important; transition-delay: 0ms !important; }
   }
@@ -167,6 +199,20 @@ import { site, nav } from '../data/site';
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+
+  // Aktiven Abschnitt im Menü markieren
+  const links = [...menu.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.section!)).filter(Boolean) as HTMLElement[];
+  if ('IntersectionObserver' in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.section === en.target.id)));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((sec) => io.observe(sec));
+  }
 
   const onScroll = () => header.classList.toggle('header-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
