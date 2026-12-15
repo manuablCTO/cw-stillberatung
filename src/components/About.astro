@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import TopicIcon from './TopicIcon.astro';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import { Image } from 'astro:assets';
 import claraStill from '../assets/images/hero-clara.jpg';
@@ -12,10 +13,10 @@ const gallery: { img?: ImageMetadata; alt?: string; label?: string; pos?: string
   { label: 'Clara mit ihren Kindern' },
 ];
 const facts = [
-  { icon: 'seal-check', text: 'Ausgebildete Stillberaterin bei Impuls e.V.' },
-  { icon: 'baby', text: 'Mama von drei Kindern, drei ganz unterschiedliche Stillzeiten' },
-  { icon: 'drop-half', text: 'Selbst erlebt: Vollstillen, Abpumpen, Fläschchen, Zwiemilch, sanftes Abstillen' },
-  { icon: 'heart', text: 'Ganzheitlich, bedürfnisorientiert und traumasensibel' },
+  { icon: 'zertifikat', text: 'Ausgebildete Stillberaterin bei Impuls e.V.' },
+  { icon: 'dreikinder', text: 'Mama von drei Kindern, drei ganz unterschiedliche Stillzeiten' },
+  { icon: 'erfahrung', text: 'Selbst erlebt: Vollstillen, Abpumpen, Fläschchen, Zwiemilch, sanftes Abstillen' },
+  { icon: 'ganzheitlich', text: 'Ganzheitlich, bedürfnisorientiert und traumasensibel' },
 ];
 ---
 <!-- TODO: Text ist ein Entwurf auf Basis des Briefings, mit Clara abstimmen -->
@@ -58,9 +59,9 @@ const facts = [
       </div>
       <ul class="mt-8 grid gap-3">
         {facts.map((f) => (
-          <li class="flex items-start gap-3 rounded-2xl bg-mist p-4">
-            <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-milk"><Icon name={f.icon} class="size-5" /></span>
-            <span class="type-small pt-1.5">{f.text}</span>
+          <li class="flex items-center gap-4 rounded-2xl bg-mist p-3 pr-5">
+            <span class="flex size-20 shrink-0 items-center justify-center rounded-2xl bg-milk"><TopicIcon name={f.icon} class="size-[4.5rem]" /></span>
+            <span class="type-small">{f.text}</span>
           </li>
         ))}
       </ul>
