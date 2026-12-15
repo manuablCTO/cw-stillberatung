@@ -10,23 +10,23 @@ const trust = [
 ];
 ---
 <section id="start" class="bg-mist">
-  <div class="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-ink lg:min-h-[94vh]">
-    <Picture
-      src={heroImg}
-      alt="Clara Weiland hält ihr Kind beim Stillen im Arm und lächelt in die Kamera"
-      formats={['avif', 'webp']}
-      widths={[640, 960, 1280, 1920, 2560]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-      class="absolute inset-0 -z-20 h-full w-full"
-      pictureAttributes={{ class: 'absolute inset-0 -z-20 h-full w-full' }}
-    />
-    <!-- Abdunkelung: leichte Fläche + Verlauf unten/links für lesbaren Text -->
-    <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="hero-stage relative isolate overflow-hidden bg-[#1f2823]">
+    <div class="hero-photo">
+      <Picture
+        src={heroImg}
+        alt="Clara Weiland hält ihr Kind beim Stillen im Arm und lächelt in die Kamera"
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 1024px) 94vh, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full"
+      />
+      <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+    </div>
 
-    <div class="container-page pt-36 pb-14 sm:pb-20 lg:pb-24">
-      <div class="max-w-[680px] text-white">
+    <div class="hero-copy container-page relative">
+      <div class="max-w-[640px] text-white">
         <h1 class="type-hero text-white" data-reveal>
           Dein Baby.<br />Dein Gefühl.<br />Euer Glück.
         </h1>
@@ -57,22 +57,37 @@ const trust = [
 </section>
 
 <style>
-  #start :global(img) {
-    object-fit: cover;
-    object-position: 62% 30%;
+  /* Handy: Foto komplett (quadratisch) unter dem Header, Text darunter */
+  .hero-stage { padding-top: 5.75rem; }
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
-  .hero-shade {
-    background:
-      linear-gradient(to top, rgb(26 34 30 / 0.78) 0%, rgb(26 34 30 / 0.35) 45%, rgb(26 34 30 / 0.1) 75%),
-      rgb(26 34 30 / 0.22);
-  }
+  .hero-photo :global(img) { object-fit: cover; }
+  .hero-shade { background: rgb(26 34 30 / 0.22); }
+  .hero-copy { margin-top: -3rem; padding-bottom: 3.5rem; }
+
+  /* Desktop: Foto in voller Höhe rechts, läuft nach links ins Dunkle aus */
   @media (min-width: 1024px) {
-    #start :global(img) { object-position: 60% 32%; }
-    .hero-shade {
-      background:
-        linear-gradient(to right, rgb(26 34 30 / 0.72) 0%, rgb(26 34 30 / 0.35) 45%, rgb(26 34 30 / 0) 70%),
-        linear-gradient(to top, rgb(26 34 30 / 0.45) 0%, rgb(26 34 30 / 0) 50%),
-        rgb(26 34 30 / 0.18);
+    .hero-stage {
+      padding-top: 0;
+      min-height: min(94vh, 980px);
+      display: flex;
+      align-items: center;
     }
+    .hero-photo {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      width: auto;
+      height: 100%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+    }
+    .hero-shade { background: rgb(26 34 30 / 0.18); }
+    .hero-copy { margin-top: 0; padding-block: 8rem 5rem; }
   }
 </style>
