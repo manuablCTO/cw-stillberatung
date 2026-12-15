@@ -1,11 +1,79 @@
 ---
-const text = 'Es gibt nicht den einen richtigen Weg. Es gibt euren. Und ich begleite euch dabei, ihn mit Ruhe und Vertrauen zu finden.';
-const words = text.split(' ');
+import { Image } from 'astro:assets';
+import claraStill from '../assets/images/hero-clara.jpg';
+
+// Private Fotos (quadratisch, so hoch wie ein Großbuchstabe). TODO: echte Fotos von Clara einsetzen.
+const photos: { img?: ImageMetadata; pos?: string; tone: string }[] = [
+  { img: claraStill, pos: '55% 38%', tone: 'bg-mist' },
+  { tone: 'bg-rose' },
+  { tone: 'bg-linen' },
+  { tone: 'bg-sage' },
+  { tone: 'bg-mist' },
+];
+
+// Zeilen: [Text, Schnitt] oder Foto-Index als Zahl
+type Part = [string, 'th' | 'bd' | 'mark'] | number;
+const lines: Part[][] = [
+  [['Es gibt', 'th'], 0, ['nicht', 'bd']],
+  [['den einen', 'bd']],
+  [['richtigen', 'th'], 1, ['Weg.', 'bd']],
+  [['Es gibt', 'th'], ['euren.', 'mark']],
+  [2, ['Und ich', 'th'], ['begleite', 'bd']],
+  [['euch dabei, ihn', 'th']],
+  [['mit', 'th'], ['Ruhe', 'bd'], 3, ['und', 'th']],
+  [['Vertrauen', 'bd'], 4],
+  [['zu finden.', 'th']],
+];
 ---
 <section class="bg-milk py-24 sm:py-32 lg:py-40" aria-label="Meine Haltung">
-  <div class="container-page">
-    <p class="type-h1 mx-auto max-w-[22ch] text-center" data-words>
-      {words.map((w, i) => (<><span class="word">{w}</span>{i < words.length - 1 ? ' ' : ''}</>))}
+  <div class="container-page flex justify-center">
+    <p class="haltung" data-words>
+      {lines.map((line) => (
+        <span class="line">
+          {line.map((part, i) => (
+            <>
+              {typeof part === 'number' ? (
+                <span class={`snap ${photos[part].tone}`} aria-hidden="true">
+                  {photos[part].img && (
+                    <Image src={photos[part].img!} alt="" widths={[120, 240]} sizes="6rem" class="size-full object-cover" style={photos[part].pos ? `object-position:${photos[part].pos}` : undefined} />
+                  )}
+                </span>
+              ) : (
+                part[0].split(' ').map((w, j, arr) => (
+                  <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
+                ))
+              )}
+              {i < line.length - 1 ? ' ' : ''}
+            </>
+          ))}
+        </span>
+      ))}
     </p>
   </div>
 </section>
+
+<style>
+  .haltung {
+    width: min(100%, 9.6em);
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 7.6vw, 5.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+  .line { display: block; }
+  .th { font-weight: 220; }
+  .bd { font-weight: 750; }
+  .mark {
+    background: linear-gradient(transparent 60%, color-mix(in srgb, var(--color-sage) 60%, transparent) 60% 92%, transparent 92%);
+  }
+  .snap {
+    display: inline-block;
+    width: 0.74em;
+    height: 0.74em;
+    vertical-align: baseline;
+    border-radius: 0.06em;
+    overflow: hidden;
+  }
+  .snap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
