@@ -1,13 +1,14 @@
 ---
 import Icon from './Icon.astro';
+import TopicIcon from './TopicIcon.astro';
 const topics = [
-  { icon: 'book-open-text', title: 'Stillvorbereitung in der Schwangerschaft', text: 'Schon vor der Geburt wissen, was dich erwartet, und gut vorbereitet starten.' },
-  { icon: 'baby', title: 'Erstes Anlegen', text: 'Eine bequeme Position und gutes Andocken, von Anfang an.' },
-  { icon: 'person-simple-walk', title: 'Unabhängig trotz Stillen', text: 'Abpumpen, Milch aufbewahren und auch mal Zeit nur für dich.' },
-  { icon: 'briefcase', title: 'Arbeiten und Stillen', text: 'Den Wiedereinstieg planen und weiterstillen, so wie es für euch passt.' },
-  { icon: 'users-three', title: 'Tandem Stillen', text: 'Zwei Kinder stillen und dabei gut für dich selbst sorgen.' },
-  { icon: 'backpack', title: 'Kita Start und Stillen', text: 'Eingewöhnung und Stillen so verbinden, dass es sich gut anfühlt.' },
-  { icon: 'moon-stars', title: 'Abstillen', text: 'Sanft, in eurem Tempo und ohne schlechtes Gewissen.' },
+  { icon: 'vorbereitung', title: 'Stillvorbereitung in der Schwangerschaft', text: 'Schon vor der Geburt wissen, was dich erwartet, und gut vorbereitet starten.' },
+  { icon: 'anlegen', title: 'Erstes Anlegen', text: 'Eine bequeme Position und gutes Andocken, von Anfang an.' },
+  { icon: 'unabhaengig', title: 'Unabhängig trotz Stillen', text: 'Abpumpen, Milch aufbewahren und auch mal Zeit nur für dich.' },
+  { icon: 'arbeiten', title: 'Arbeiten und Stillen', text: 'Den Wiedereinstieg planen und weiterstillen, so wie es für euch passt.' },
+  { icon: 'tandem', title: 'Tandem Stillen', text: 'Zwei Kinder stillen und dabei gut für dich selbst sorgen.' },
+  { icon: 'kita', title: 'Kita Start und Stillen', text: 'Eingewöhnung und Stillen so verbinden, dass es sich gut anfühlt.' },
+  { icon: 'abstillen', title: 'Abstillen', text: 'Sanft, in eurem Tempo und ohne schlechtes Gewissen.' },
 ];
 ---
 <section id="themen" class="section bg-milk">
@@ -21,14 +22,14 @@ const topics = [
     <ul class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
       {topics.map((t, i) => (
         <li class="flex flex-col rounded-3xl bg-mist p-6 transition-transform duration-500 ease-soft hover:-translate-y-1" data-reveal style={`--reveal-delay:${(i % 4) * 60}ms`}>
-          <span class="flex size-11 items-center justify-center rounded-2xl bg-milk text-ink"><Icon name={t.icon} class="size-5" /></span>
+          <span class="flex size-24 items-center justify-center rounded-3xl bg-milk"><TopicIcon name={t.icon} class="size-22" /></span>
           <h3 class="mt-5 font-heading text-lg font-medium tracking-[-0.02em] text-balance">{t.title}</h3>
           <p class="type-small mt-1.5 text-ink-soft">{t.text}</p>
         </li>
       ))}
       <li data-reveal style="--reveal-delay:180ms">
         <a href="/#formular" class="group flex h-full flex-col rounded-3xl bg-ink p-6 text-milk transition-transform duration-500 ease-soft hover:-translate-y-1">
-          <span class="flex size-11 items-center justify-center rounded-2xl bg-milk/10"><Icon name="chat-circle-dots" class="size-5" /></span>
+          <span class="flex size-24 items-center justify-center rounded-3xl bg-milk/10"><Icon name="chat-circle-dots" class="size-10" /></span>
           <h3 class="mt-5 font-heading text-lg font-medium tracking-[-0.02em]">Dein Thema ist nicht dabei?</h3>
           <p class="type-small mt-1.5 text-milk/80">Schreib mir trotzdem. Wir finden gemeinsam heraus, wie ich helfen kann.</p>
           <span class="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold">Nachricht schreiben <Icon name="arrow-right" class="size-4 transition-transform duration-300 ease-soft group-hover:translate-x-1" /></span>
