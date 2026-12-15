@@ -1,0 +1,204 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<section id="kontakt" class="section bg-milk">
+  <div class="container-page">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="type-eyebrow text-ink/80">Kontakt aufnehmen</p>
+      <h2 class="type-h2 mt-4">Schreib mir einfach. Ich melde mich.</h2>
+      <p class="type-body mt-5 text-ink-soft">Ganz unverbindlich, so wie es für dich gerade am leichtesten ist. Das 10 Minuten Erstgespräch ist kostenlos.</p>
+    </div>
+
+    <!-- Direkt-Buttons -->
+    <div class="mx-auto mt-12 grid max-w-4xl gap-3 sm:grid-cols-3" data-reveal style="--reveal-delay:80ms">
+      <a href={site.phoneHref} class="contact-tile bg-ink text-milk hover:bg-[#2a3730]">
+        <Icon name="phone" class="size-7" />
+        <span class="font-heading text-xl font-medium tracking-[-0.02em]">Anrufen</span>
+        <span class="type-small opacity-80">{site.phoneDisplay}</span>
+      </a>
+      <a href={`mailto:${site.email}`} class="contact-tile bg-linen hover:bg-[#e5dbcd]">
+        <Icon name="envelope-simple" class="size-7" />
+        <span class="font-heading text-xl font-medium tracking-[-0.02em]">E-Mail</span>
+        <span class="type-small break-all text-ink-soft">{site.email}</span>
+      </a>
+      <div class="flex flex-col gap-2">
+        <a href={site.whatsappHref} target="_blank" rel="noopener" class="contact-tile flex-1 bg-mist hover:bg-[#cdd8c6]">
+          <Icon name="whatsapp-logo" class="size-7" />
+          <span class="font-heading text-xl font-medium tracking-[-0.02em]">WhatsApp</span>
+          <span class="type-small text-ink-soft">Nachricht schreiben</span>
+        </a>
+        <p class="type-small px-2 text-left text-xs leading-snug text-ink-soft">
+          Hinweis: Bei WhatsApp werden Daten an Meta übertragen. Sensible Gesundheitsdaten teilst du besser telefonisch oder per E-Mail.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formular -->
+    <div class="mx-auto mt-16 max-w-2xl rounded-[2rem] bg-linen p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
+      <h3 class="type-h3">Oder nutze das Kontaktformular</h3>
+      <form id="contact-form" class="mt-8 grid gap-5" novalidate data-key={site.web3formsKey}>
+        <input type="hidden" name="subject" value="Neue Anfrage über cw-stillberatung.de" />
+        <input type="hidden" name="from_name" value="CW Stillberatung Website" />
+        <!-- Honeypot: für Menschen unsichtbar -->
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="field">
+            <label for="cf-name">Name <span aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required />
+            <p class="field-error" data-for="name">Bitte gib deinen Namen an.</p>
+          </div>
+          <div class="field">
+            <label for="cf-email">E-Mail-Adresse <span aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+            <p class="field-error" data-for="email">Bitte gib eine gültige E-Mail-Adresse an.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-phone">Telefonnummer <span class="font-normal text-ink-soft">(optional)</span></label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="field">
+          <label for="cf-message">Nachricht <span aria-hidden="true">*</span></label>
+          <textarea id="cf-message" name="message" rows="5" required placeholder="Wie alt ist dein Baby, und wobei wünschst du dir Unterstützung?"></textarea>
+          <p class="field-error" data-for="message">Bitte schreib mir kurz, worum es geht.</p>
+        </div>
+        <div class="field">
+          <label for="cf-captcha">Anti-Bot-Code: Wie viel ist <span id="cf-question" class="font-semibold">…</span>? <span aria-hidden="true">*</span></label>
+          <input id="cf-captcha" name="captcha" type="text" inputmode="numeric" autocomplete="off" required class="max-w-40" />
+          <p class="field-error" data-for="captcha">Das Ergebnis stimmt leider nicht. Versuch es noch einmal.</p>
+        </div>
+        <p class="type-small text-ink-soft">
+          Mit dem Absenden stimmst du zu, dass deine Angaben zur Bearbeitung deiner Anfrage verwendet werden. Mehr dazu in der <a href="/datenschutz" class="underline underline-offset-4">Datenschutzerklärung</a>.
+        </p>
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <button type="submit" class="btn-primary min-w-48 disabled:opacity-60">
+            <span class="btn-label">Nachricht senden</span>
+            <Icon name="arrow-right" class="size-4" />
+          </button>
+          <p id="cf-status" class="type-small" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    min-height: 9rem;
+    transition: background-color 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+  }
+  .contact-tile:active { transform: scale(0.98); }
+  .field { display: grid; gap: 0.5rem; }
+  .field label { font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
+  .field input, .field textarea {
+    width: 100%;
+    border-radius: 0.875rem;
+    background: var(--color-milk);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+    padding: 0.75rem 1rem;
+    font-size: 1rem; /* verhindert Zoom auf iOS */
+    line-height: 1.5;
+    transition: border-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft);
+  }
+  .field textarea { resize: vertical; min-height: 8rem; }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 50%, transparent);
+  }
+  .field-error { display: none; font-size: 0.8125rem; color: #8a3b3b; }
+  .field.has-error .field-error { display: block; }
+  .field.has-error input, .field.has-error textarea { border-color: #8a3b3b; }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = document.getElementById('cf-status')!;
+    const question = document.getElementById('cf-question')!;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const label = btn.querySelector('.btn-label')!;
+    let answer = 0;
+
+    const newCaptcha = () => {
+      const a = 2 + Math.floor(Math.random() * 8);
+      const b = 1 + Math.floor(Math.random() * 9);
+      answer = a + b;
+      question.textContent = `${a} + ${b}`;
+    };
+    newCaptcha();
+
+    const setError = (name: string, on: boolean) => {
+      const el = form.querySelector(`[name="${name}"]`)?.closest('.field');
+      el?.classList.toggle('has-error', on);
+      form.querySelector(`[name="${name}"]`)?.setAttribute('aria-invalid', String(on));
+    };
+
+    const validate = () => {
+      const d = new FormData(form);
+      const errors = {
+        name: !String(d.get('name') || '').trim(),
+        email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.get('email') || '').trim()),
+        message: !String(d.get('message') || '').trim(),
+        captcha: Number(String(d.get('captcha') || '').trim()) !== answer,
+      };
+      Object.entries(errors).forEach(([k, v]) => setError(k, v));
+      const first = Object.entries(errors).find(([, v]) => v);
+      if (first) (form.querySelector(`[name="${first[0]}"]`) as HTMLElement)?.focus();
+      return !first;
+    };
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      t.closest('.field')?.classList.remove('has-error');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      if (!validate()) return;
+
+      const data = new FormData(form);
+      if (data.get('botcheck')) return; // Honeypot ausgefüllt: still verwerfen
+      data.delete('captcha');
+
+      const key = form.dataset.key;
+      if (!key) {
+        status.textContent = 'Das Formular ist noch nicht verbunden. Bitte melde dich per Telefon, E-Mail oder WhatsApp.';
+        return;
+      }
+      data.append('access_key', key);
+
+      btn.disabled = true;
+      label.textContent = 'Wird gesendet …';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          form.reset();
+          newCaptcha();
+          status.textContent = 'Danke, deine Nachricht ist angekommen. Ich melde mich so bald wie möglich bei dir.';
+        } else {
+          throw new Error(json.message);
+        }
+      } catch {
+        status.textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt per E-Mail.';
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Nachricht senden';
+      }
+    });
+  }
+</script>

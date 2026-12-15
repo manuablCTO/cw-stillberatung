@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+<BaseLayout title="Seite nicht gefunden · CW Stillberatung" noindex>
+  <section class="flex min-h-[80dvh] items-center bg-milk pt-32 pb-20">
+    <div class="container-page max-w-xl text-center">
+      <Logo variant="mark" class="mx-auto h-16 w-auto text-sage" />
+      <h1 class="type-h1 mt-8">Hier ist nichts.</h1>
+      <p class="type-body mt-4 text-ink-soft">Diese Seite gibt es leider nicht (mehr). Kein Grund zur Sorge, über die Startseite findest du alles.</p>
+      <a href="/" class="btn-primary mt-8">Zur Startseite</a>
+    </div>
+  </section>
+</BaseLayout>

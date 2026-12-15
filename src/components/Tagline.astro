@@ -1,0 +1,11 @@
+---
+const text = 'Es gibt nicht den einen richtigen Weg. Es gibt euren. Und ich begleite euch dabei, ihn mit Ruhe und Vertrauen zu finden.';
+const words = text.split(' ');
+---
+<section class="bg-milk py-24 sm:py-32 lg:py-40" aria-label="Meine Haltung">
+  <div class="container-page">
+    <p class="type-h1 mx-auto max-w-[22ch] text-center" data-words>
+      {words.map((w, i) => (<><span class="word">{w}</span>{i < words.length - 1 ? ' ' : ''}</>))}
+    </p>
+  </div>
+</section>

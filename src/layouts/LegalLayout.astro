@@ -1,0 +1,24 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<BaseLayout title={`${title} · CW Stillberatung`} description={description} noindex>
+  <section class="bg-milk pt-36 pb-24 sm:pt-44">
+    <div class="container-page max-w-3xl">
+      <a href="/" class="type-nav inline-flex items-center gap-2 text-ink-soft hover:text-ink">← Zurück zur Startseite</a>
+      <h1 class="type-h1 mt-8">{title}</h1>
+      <div class="legal mt-10">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal :global(h2) { font-family: var(--font-heading); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.3; margin-top: 2.5rem; }
+  .legal :global(h3) { font-family: var(--font-heading); font-weight: 500; font-size: 1.125rem; margin-top: 1.5rem; }
+  .legal :global(p), .legal :global(ul) { margin-top: 0.75rem; }
+  .legal :global(ul) { list-style: disc; padding-left: 1.25rem; }
+  .legal :global(a) { text-decoration: underline; text-underline-offset: 4px; }
+  .legal :global(.todo) { background: var(--color-rose); padding: 0 0.25rem; border-radius: 0.25rem; }
+</style>

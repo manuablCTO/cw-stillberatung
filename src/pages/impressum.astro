@@ -1,0 +1,36 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+---
+<LegalLayout title="Impressum" description="Impressum der CW Stillberatung, Clara Weiland.">
+  <p class="todo">Entwurf: Vor dem Launch vollständig prüfen und mit echten Angaben ergänzen.</p>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    {site.name}<br />
+    {site.brand}<br />
+    {site.address.street}<br />
+    {site.address.zip} {site.address.city}
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href={site.phoneHref}>{site.phoneDisplay}</a><br />
+    E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+
+  <h2>Berufsbezeichnung</h2>
+  <p>Stillberaterin, ausgebildet bei Impuls e.V. <span class="todo">Genaue Zertifikatsbezeichnung ergänzen</span></p>
+
+  <h2>Umsatzsteuer</h2>
+  <p><span class="todo">Umsatzsteuer-ID oder Hinweis auf Kleinunternehmerregelung (§ 19 UStG) ergänzen</span></p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>{site.name}, Anschrift wie oben</p>
+
+  <h2>Hinweis zur Beratung</h2>
+  <p>Die Stillberatung ersetzt keine ärztliche Diagnose oder Behandlung und keine Hebammenhilfe. Bei gesundheitlichen Beschwerden von Mutter oder Kind wende dich bitte an deine Ärztin, deinen Arzt oder deine Hebamme.</p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</LegalLayout>

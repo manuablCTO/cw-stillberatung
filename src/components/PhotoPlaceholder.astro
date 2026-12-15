@@ -1,0 +1,14 @@
+---
+/**
+ * Platzhalter, bis echte Fotos vorliegen.
+ * Später ersetzen durch: <Image src={import('../assets/images/…')} alt="…" />
+ */
+import Logo from './Logo.astro';
+interface Props { label: string; class?: string; tone?: 'linen' | 'mist' | 'rose' }
+const { label, class: className = '', tone = 'linen' } = Astro.props;
+const bg = { linen: 'bg-linen', mist: 'bg-mist', rose: 'bg-rose/70' }[tone];
+---
+<div class:list={['relative flex items-center justify-center overflow-hidden', bg, className]} role="img" aria-label={`Foto folgt: ${label}`}>
+  <Logo variant="mark" class="w-1/3 max-w-40 text-ink/10" title="" />
+  <span class="type-eyebrow absolute top-4 left-4 rounded-full bg-milk/80 px-3 py-1 text-ink">Foto folgt · {label}</span>
+</div>

@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+const facts = [
+  { icon: 'seal-check', text: 'Ausgebildete Stillberaterin bei Impuls e.V.' },
+  { icon: 'baby', text: 'Mama von drei Kindern, drei ganz unterschiedliche Stillzeiten' },
+  { icon: 'drop-half', text: 'Selbst erlebt: Vollstillen, Abpumpen, Fläschchen, Zwiemilch, sanftes Abstillen' },
+  { icon: 'heart', text: 'Ganzheitlich, bedürfnisorientiert und traumasensibel' },
+];
+---
+<!-- TODO: Text ist ein Entwurf auf Basis des Briefings, mit Clara abstimmen -->
+<section id="ueber-mich" class="section bg-mist">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div class="relative" data-reveal>
+      <PhotoPlaceholder label="Porträt Clara Weiland" tone="rose" class="aspect-[4/5] w-full rounded-[2rem]" />
+    </div>
+    <div data-reveal style="--reveal-delay:120ms">
+      <p class="type-eyebrow text-ink/80">Über mich</p>
+      <h2 class="type-h2 mt-4">Hallo, ich bin Clara.</h2>
+      <p class="type-sub mt-5 text-ink-soft">Stillberaterin, Dreifach-Mama und an deiner Seite, wenn es gerade nicht so läuft wie gedacht.</p>
+      <div class="mt-6 space-y-5">
+        <p class="type-body">
+          Meine eigenen drei Stillzeiten hätten unterschiedlicher nicht sein können. Ich habe voll gestillt, abgepumpt, Fläschchen gegeben, Zwiemilch gefüttert und sanft abgestillt. Ich kenne die Zweifel, die Erschöpfung und auch die schönen, stillen Momente dazwischen.
+        </p>
+        <p class="type-body">
+          Diese Erfahrung verbinde ich mit meiner fundierten Ausbildung bei Impuls e.V. In meiner Beratung begegne ich dir auf Augenhöhe, ohne erhobenen Zeigefinger und ohne Dogmen. Mein Ziel: dich entlasten und gemeinsam einen Weg finden, der sich für euch richtig anfühlt.
+        </p>
+      </div>
+      <ul class="mt-8 grid gap-3">
+        {facts.map((f) => (
+          <li class="flex items-start gap-3 rounded-2xl bg-milk/70 p-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-rose/60"><Icon name={f.icon} class="size-5" /></span>
+            <span class="type-small pt-1.5">{f.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

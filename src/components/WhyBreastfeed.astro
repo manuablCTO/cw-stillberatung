@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+---
+<section id="warum-stillen" class="section bg-linen">
+  <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div data-reveal>
+      <p class="type-eyebrow text-ink/80">Warum Stillen?</p>
+      <h2 class="type-h2 mt-4 max-w-[16ch]">Nähe, die nährt. Ohne Druck.</h2>
+      <!-- TODO: Zitat ist ein Entwurf, von Clara freigeben lassen -->
+      <figure class="mt-10 rounded-3xl border border-rose bg-milk/60 p-6 sm:p-8">
+        <Icon name="quotes" class="size-8 text-sage" />
+        <blockquote class="type-sub mt-4">
+          „Jeder Tropfen zählt. Und jede Mutter, die ihren eigenen Weg geht, macht es richtig.“
+        </blockquote>
+        <figcaption class="type-small mt-4 text-ink-soft">Clara Weiland</figcaption>
+      </figure>
+    </div>
+    <div class="space-y-6 lg:pt-12" data-reveal style="--reveal-delay:120ms">
+      <p class="type-body">
+        Muttermilch passt sich deinem Baby an, Mahlzeit für Mahlzeit. Sie schützt, sie beruhigt und sie ist immer dabei. Stillen ist dabei mehr als Ernährung: Es ist Nähe, Trost und ein gemeinsamer Rhythmus, den ihr zusammen findet.
+      </p>
+      <p class="type-body">
+        Gleichzeitig weiß ich aus eigener Erfahrung, dass Stillen nicht immer leicht ist. Schmerzen, Unsicherheit, zu viel oder zu wenig Milch, schlaflose Nächte. Das alles darf da sein.
+      </p>
+      <p class="type-body">
+        Deshalb geht es bei mir nicht um „richtig“ oder „falsch“. Ob voll stillen, teilweise stillen, abpumpen oder Fläschchen: Ich unterstütze dich dabei, den Weg zu finden, der zu dir, deinem Baby und eurem Alltag passt.
+      </p>
+      <ul class="grid gap-3 pt-2 sm:grid-cols-2">
+        {['Ohne schlechtes Gewissen', 'Auf Augenhöhe', 'Bindungsorientiert', 'Realistisch im Alltag'].map((x) => (
+          <li class="type-small flex items-center gap-2"><span class="size-1.5 rounded-full bg-sage" aria-hidden="true"></span>{x}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

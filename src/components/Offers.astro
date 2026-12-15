@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+const offers = [
+  {
+    icon: 'baby-carriage',
+    when: 'In der Schwangerschaft',
+    title: 'Vorbereitung auf den Stillstart',
+    text: 'Wir sprechen über die ersten Tage, Anlegen, Stillpositionen und was du vorbereiten kannst. So startest du gelassener ins Wochenbett.',
+  },
+  {
+    icon: 'hand-heart',
+    when: 'Im Wochenbett',
+    title: 'Anlegen präventiv begleiten',
+    text: 'Ein frühzeitiger Blick auf das Anlegen beugt wunden Brustwarzen und Milchstau vor. Ich komme zu dir nach Hause oder wir sehen uns online.',
+  },
+  {
+    icon: 'briefcase',
+    when: 'Mitten in der Stillzeit',
+    title: 'Unabhängigkeit in der Stillzeit',
+    text: 'Abpumpen, Zwiemilch, Fläschchen, Rückkehr in den Beruf: Gemeinsam finden wir Lösungen, die in euren Alltag passen.',
+  },
+  {
+    icon: 'plant',
+    when: 'Wenn es Zeit ist',
+    title: 'Abstillen begleiten',
+    text: 'Schrittweise, bindungsorientiert und in eurem Tempo. Für einen sanften Übergang, der sich für dich und dein Kind gut anfühlt.',
+  },
+];
+---
+<section id="angebote" class="section bg-milk pt-0 sm:pt-0 lg:pt-0">
+  <div class="container-page">
+    <div class="max-w-2xl" data-reveal>
+      <p class="type-eyebrow text-ink/80">Meine Angebote</p>
+      <h2 class="type-h2 mt-4">Begleitung für jede Phase eurer Stillzeit</h2>
+      <p class="type-body mt-5 text-ink-soft">Online oder bei dir zuhause. Jede Beratung ist individuell und richtet sich nach dem, was du gerade brauchst.</p>
+    </div>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5">
+      {offers.map((o, i) => (
+        <li class="group rounded-3xl bg-linen/60 p-6 ring-1 ring-ink/5 transition-colors duration-300 hover:bg-linen sm:p-8" data-reveal style={`--reveal-delay:${(i % 2) * 100}ms`}>
+          <div class="flex items-center justify-between">
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-mist text-ink">
+              <Icon name={o.icon} class="size-6" />
+            </span>
+            <span class="type-eyebrow text-ink/70">0{i + 1}</span>
+          </div>
+          <p class="type-eyebrow mt-8 text-ink/80">{o.when}</p>
+          <h3 class="type-h3 mt-2">{o.title}</h3>
+          <p class="type-body mt-3 text-ink-soft">{o.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

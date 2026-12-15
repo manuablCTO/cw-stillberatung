@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-milk">
+  <div class="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <Logo variant="horizontal" class="h-12 w-auto text-milk" />
+      <p class="type-small mt-6 max-w-xs text-milk/80">
+        Ganzheitliche Stillberatung in St. Ingbert, Saarbrücken, im Saarland und online.
+      </p>
+    </div>
+    <nav aria-label="Footer Navigation">
+      <p class="type-eyebrow text-milk/70">Navigation</p>
+      <ul class="type-nav mt-4 grid gap-2.5">
+        {nav.map((n) => <li><a href={n.href} class="text-milk/90 underline-offset-4 hover:underline">{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <p class="type-eyebrow text-milk/70">Kontakt</p>
+      <ul class="type-small mt-4 grid gap-2.5 text-milk/90">
+        <li><a href={site.phoneHref} class="underline-offset-4 hover:underline">{site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`} class="underline-offset-4 hover:underline">{site.email}</a></li>
+        <li><a href={site.whatsappHref} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-milk/15">
+    <div class="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="type-small max-w-xl text-milk/70">
+        Die Stillberatung ergänzt ärztliche Behandlung und Hebammenhilfe, ersetzt sie aber nicht.
+      </p>
+      <div class="type-small flex gap-5 text-milk/80">
+        <span>© {year} {site.name}</span>
+        <a href="/impressum" class="underline-offset-4 hover:underline">Impressum</a>
+        <a href="/datenschutz" class="underline-offset-4 hover:underline">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>
