@@ -1,6 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
+import { Image } from 'astro:assets';
+import claraStill from '../assets/images/hero-clara.jpg';
+
+// Galerie: echte Fotos als { img, alt }, sonst Platzhalter mit label (TODO: Fotos von Clara)
+const gallery: { img?: ImageMetadata; alt?: string; label?: string; pos?: string }[] = [
+  { img: claraStill, alt: 'Clara Weiland stillt ihr Kind und lächelt in die Kamera', pos: '55% 40%' },
+  { label: 'Porträt Clara Weiland' },
+  { label: 'Clara in der Beratung' },
+  { label: 'Clara mit ihren Kindern' },
+];
 const facts = [
   { icon: 'seal-check', text: 'Ausgebildete Stillberaterin bei Impuls e.V.' },
   { icon: 'baby', text: 'Mama von drei Kindern, drei ganz unterschiedliche Stillzeiten' },
@@ -11,8 +21,28 @@ const facts = [
 <!-- TODO: Text ist ein Entwurf auf Basis des Briefings, mit Clara abstimmen -->
 <section id="ueber-mich" class="section bg-milk">
   <div class="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-    <div class="relative" data-reveal>
-      <PhotoPlaceholder label="Porträt Clara Weiland" tone="mist" class="aspect-[4/5] w-full rounded-[2rem]" />
+    <div class="relative mx-auto w-full max-w-md" data-reveal data-gallery role="region" aria-roledescription="Galerie" aria-label="Fotos von Clara">
+      <div class="gal-track" tabindex="0" aria-live="polite">
+        {gallery.map((g, i) => (
+          <figure class="gal-slide" aria-roledescription="Foto" aria-label={`${i + 1} von ${gallery.length}`}>
+            {g.img ? (
+              <Image src={g.img} alt={g.alt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 1024px) 28rem, 90vw" loading="lazy" class="size-full object-cover" style={g.pos ? `object-position:${g.pos}` : undefined} />
+            ) : (
+              <PhotoPlaceholder label={g.label ?? ''} tone={(['mist', 'linen', 'sage', 'rose'] as const)[i % 4]} class="size-full" />
+            )}
+          </figure>
+        ))}
+      </div>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="flex gap-2" aria-hidden="true">
+          {gallery.map((_, i) => <button type="button" class="gal-dot" data-dot={i} tabindex="-1"></button>)}
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="type-small mr-1 tabular-nums text-ink-soft" data-count>1 / {gallery.length}</span>
+          <button type="button" class="gal-btn" data-prev aria-label="Vorheriges Foto"><Icon name="arrow-right" class="size-5 rotate-180" /></button>
+          <button type="button" class="gal-btn" data-next aria-label="Nächstes Foto"><Icon name="arrow-right" class="size-5" /></button>
+        </div>
+      </div>
     </div>
     <div data-reveal style="--reveal-delay:120ms">
       <p class="type-eyebrow text-ink/80">Über mich</p>
@@ -37,3 +67,66 @@ const facts = [
     </div>
   </div>
 </section>
+
+<style>
+  .gal-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: 1.5rem;
+    aspect-ratio: 4 / 5;
+    background: var(--color-mist);
+    outline-offset: 4px;
+  }
+  .gal-track::-webkit-scrollbar { display: none; }
+  .gal-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; margin: 0; overflow: hidden; }
+  .gal-slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .gal-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+    background: var(--color-mist); color: var(--color-ink);
+    transition: background-color 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+  }
+  .gal-btn:hover { background: var(--color-sage); }
+  .gal-btn:active { transform: scale(0.96); }
+  .gal-btn:disabled { opacity: 0.4; pointer-events: none; }
+  .gal-dot {
+    width: 0.5rem; height: 0.5rem; border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-ink) 20%, transparent);
+    transition: width 400ms var(--ease-soft), background-color 300ms var(--ease-soft);
+  }
+  .gal-dot.is-active { width: 1.5rem; background: var(--color-ink); }
+  @media (prefers-reduced-motion: reduce) { .gal-track { scroll-behavior: auto; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.gal-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    let current = 0;
+    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth });
+    const update = () => {
+      current = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      count.textContent = `${current + 1} / ${slides.length}`;
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    };
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    update();
+  });
+</script>
