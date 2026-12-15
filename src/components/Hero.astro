@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import heroImg from '../assets/images/hero-clara.jpg';
+import heroBlur from '../assets/images/hero-clara-blur.jpg';
+import { Image } from 'astro:assets';
 
 const trust = [
   { icon: 'baby', title: 'Dreifach-Mama', text: 'Drei eigene Stillzeiten, jede anders.' },
@@ -11,27 +13,31 @@ const trust = [
 ---
 <section id="start" class="bg-mist">
   <div class="hero-stage">
-    <div class="hero-copy">
-      <h1 class="type-hero">Dein Baby.<br />Dein Gefühl.<br />Euer Glück.</h1>
-      <p class="type-sub hero-sub text-ink-soft">Zertifizierte Stillberaterin mit Fokus auf ganzheitliche Beratung.</p>
+    <div class="hero-pic">
+      <Image src={heroBlur} alt="" width={480} height={480} format="webp" loading="eager" class="hero-blur" aria-hidden="true" />
+      <div class="hero-frame">
+        <Picture
+          src={heroImg}
+          alt="Clara Weiland hält ihr Kind beim Stillen im Arm und lächelt in die Kamera"
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1024px) 80vh, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-title">
+        <h1 class="type-hero">Dein Baby.<br />Dein Gefühl.<br />Euer Glück.</h1>
+      </div>
     </div>
 
-    <div class="hero-photo">
-      <Picture
-        src={heroImg}
-        alt="Clara Weiland hält ihr Kind beim Stillen im Arm und lächelt in die Kamera"
-        formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1600]}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="hero-wash" aria-hidden="true"></div>
-    </div>
-
-    <div class="hero-cta flex gap-3">
-      <a href="#kontakt" class="btn-primary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Kontaktiere mich <Icon name="arrow-right" class="hidden size-4 min-[400px]:block" /></a>
-      <a href="#ueber-mich" class="btn-secondary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Über mich</a>
+    <div class="hero-below">
+      <p class="type-sub hero-sub">Zertifizierte Stillberaterin mit Fokus auf ganzheitliche Beratung.</p>
+      <div class="flex gap-3">
+        <a href="#kontakt" class="btn-primary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Kontaktiere mich <Icon name="arrow-right" class="hidden size-4 min-[400px]:block" /></a>
+        <a href="#ueber-mich" class="btn-secondary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Über mich</a>
+      </div>
     </div>
   </div>
 
@@ -51,62 +57,76 @@ const trust = [
 </section>
 
 <style>
-  /* Handy: Headline oben, Foto in der Mitte, Buttons unten – alles im ersten Bildschirm */
+  /* Konzept D: heller Übergang vom Header ins Foto, weiße Headline im Bild, Text + Buttons darunter */
   .hero-stage {
     display: flex;
     flex-direction: column;
     height: 100svh;
     min-height: 600px;
     max-height: 1000px;
-    padding: 5.75rem 1.25rem 1.25rem;
+    padding-top: 3.75rem;
   }
-  .hero-copy { flex: none; }
-  .hero-copy h1 { font-size: clamp(2rem, min(9vw, 5.2svh), 2.75rem); }
-  .hero-sub { margin-top: 0.5rem; font-size: 1rem; max-width: 34ch; }
-  .hero-photo {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    margin: 0.5rem -1.25rem 0.75rem;
-    /* weicher Übergang in den hellen Hintergrund, kein Rahmen, keine Rundung */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
+  .hero-pic { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .hero-pic :global(.hero-blur) { display: none; }
+  .hero-frame { position: absolute; inset: 0; }
+  .hero-frame :global(picture), .hero-frame :global(img) { display: block; width: 100%; height: 100%; }
+  .hero-frame :global(img) { object-fit: cover; object-position: 55% 42%; }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--color-mist) 0%, rgb(220 228 215 / 0) 16%),
+      linear-gradient(to top, rgb(24 31 27 / 0.72) 0%, rgb(24 31 27 / 0.25) 28%, rgb(24 31 27 / 0) 48%);
   }
-  .hero-photo :global(picture), .hero-photo :global(img) { display: block; width: 100%; height: 100%; }
-  .hero-photo :global(img) { object-fit: cover; object-position: 50% 42%; }
-  /* leichter Soft-Mist-Schleier, damit das Foto zur hellen Farbwelt passt */
-  .hero-wash { position: absolute; inset: 0; background: var(--color-mist); opacity: 0.12; mix-blend-mode: multiply; pointer-events: none; }
-  .hero-cta { flex: none; }
+  .hero-title { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.125rem; }
+  .hero-title h1 {
+    color: #fff;
+    font-size: clamp(2rem, min(9vw, 5.4svh), 2.75rem);
+    text-shadow: 0 1px 24px rgb(0 0 0 / 0.25);
+  }
+  .hero-below { flex: none; padding: 1rem 1.25rem 1.25rem; }
+  .hero-sub { font-size: 1rem; margin-bottom: 0.875rem; max-width: 34ch; }
 
-  /* Desktop: Text links, Foto rechts in voller Höhe, Ränder laufen in Soft Mist aus */
   @media (min-width: 1024px) {
-    .hero-stage {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: 1fr auto auto 1fr;
-      column-gap: 4vw;
-      height: min(100svh, 960px);
-      min-height: 640px;
-      padding: 6rem max(2rem, calc(50% - 36rem)) 2rem;
+    .hero-stage { padding-top: 0; height: min(100svh, 980px); min-height: 640px; }
+    .hero-pic :global(.hero-blur) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: scale(1.15);
+      object-fit: cover;
+      filter: brightness(0.95) saturate(0.85);
     }
-    .hero-copy { grid-column: 1; grid-row: 2; }
-    .hero-copy h1 { font-size: clamp(3rem, 5.2vw, 4.5rem); }
-    .hero-sub { margin-top: 1.25rem; font-size: 1.375rem; }
-    .hero-cta { grid-column: 1; grid-row: 3; margin-top: 2rem; }
-    .hero-photo {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      margin: -6rem calc(-1 * max(2rem, calc(50vw - 36rem))) -2rem 0;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 22%),
-        linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 0%, #000 22%),
-        linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
-      mask-composite: intersect;
+    .hero-frame {
+      inset: auto;
+      top: 0;
+      left: 50%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      transform: translateX(-50%);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
     }
-    .hero-photo :global(img) { object-position: 50% 40%; }
+    .hero-frame :global(img) { object-position: center; }
+    .hero-shade {
+      background:
+        linear-gradient(to bottom, var(--color-mist) 0%, rgb(220 228 215 / 0) 22%),
+        linear-gradient(to top, rgb(24 31 27 / 0.55) 0%, rgb(24 31 27 / 0) 45%);
+    }
+    .hero-title { left: max(2rem, calc(50% - 36rem)); right: auto; bottom: 7vh; }
+    .hero-title h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
+    .hero-below {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.75rem max(2rem, calc(50% - 36rem)) 2rem;
+    }
+    .hero-sub { font-size: 1.3125rem; margin: 0; }
   }
 </style>
