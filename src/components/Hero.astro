@@ -10,34 +10,28 @@ const trust = [
 ];
 ---
 <section id="start" class="bg-mist">
-  <div class="hero-stage relative isolate overflow-hidden bg-[#1f2823]">
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <h1 class="type-hero">Dein Baby.<br />Dein Gefühl.<br />Euer Glück.</h1>
+      <p class="type-sub hero-sub text-ink-soft">Zertifizierte Stillberaterin mit Fokus auf ganzheitliche Beratung.</p>
+    </div>
+
     <div class="hero-photo">
       <Picture
         src={heroImg}
         alt="Clara Weiland hält ihr Kind beim Stillen im Arm und lächelt in die Kamera"
         formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1920]}
-        sizes="(min-width: 1024px) 94vh, 100vw"
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
         loading="eager"
         fetchpriority="high"
-        class="h-full w-full"
       />
-      <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+      <div class="hero-wash" aria-hidden="true"></div>
     </div>
 
-    <div class="hero-copy container-page relative">
-      <div class="max-w-[640px] text-white">
-        <h1 class="type-hero text-white">
-          Dein Baby.<br />Dein Gefühl.<br />Euer Glück.
-        </h1>
-        <p class="type-sub mt-3 max-w-[34ch] text-white/90 lg:mt-5">
-          Zertifizierte Stillberaterin mit Fokus auf ganzheitliche Beratung.
-        </p>
-        <div class="mt-5 flex gap-3 lg:mt-8">
-          <a href="#kontakt" class="btn flex-1 whitespace-nowrap bg-milk px-3 text-ink hover:bg-linen sm:flex-none sm:px-6">Kontaktiere mich <Icon name="arrow-right" class="hidden size-4 min-[400px]:block" /></a>
-          <a href="#ueber-mich" class="btn flex-1 whitespace-nowrap px-3 text-white sm:flex-none sm:px-6 ring-1 ring-white/60 ring-inset hover:bg-white/10">Über mich</a>
-        </div>
-      </div>
+    <div class="hero-cta flex gap-3">
+      <a href="#kontakt" class="btn-primary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Kontaktiere mich <Icon name="arrow-right" class="hidden size-4 min-[400px]:block" /></a>
+      <a href="#ueber-mich" class="btn-secondary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">Über mich</a>
     </div>
   </div>
 
@@ -57,52 +51,62 @@ const trust = [
 </section>
 
 <style>
-  /* Handy: alles im ersten Bildschirm. Foto füllt den Platz zwischen Header und Text. */
+  /* Handy: Headline oben, Foto in der Mitte, Buttons unten – alles im ersten Bildschirm */
   .hero-stage {
     display: flex;
     flex-direction: column;
     height: 100svh;
-    min-height: 560px;
+    min-height: 600px;
     max-height: 1000px;
-    padding-top: 5.5rem;
+    padding: 5.75rem 1.25rem 1.25rem;
   }
+  .hero-copy { flex: none; }
+  .hero-copy h1 { font-size: clamp(2rem, min(9vw, 5.2svh), 2.75rem); }
+  .hero-sub { margin-top: 0.5rem; font-size: 1rem; max-width: 34ch; }
   .hero-photo {
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    margin: 0.5rem -1.25rem 0.75rem;
+    /* weicher Übergang in den hellen Hintergrund, kein Rahmen, keine Rundung */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
   }
-  .hero-photo :global(picture), .hero-photo :global(img) { display: block; height: 100%; width: 100%; }
-  /* Fokus zwischen Gesicht und Baby an der Brust */
-  .hero-photo :global(img) { object-fit: cover; object-position: 55% 68%; }
-  .hero-shade { background: rgb(26 34 30 / 0.15); }
-  .hero-copy { flex: none; padding-top: 0.25rem; padding-bottom: 1.5rem; }
-  .hero-copy :global(h1) { font-size: clamp(2rem, min(9.5vw, 5.4svh), 2.75rem); }
-  .hero-copy :global(.type-sub) { font-size: 1.0625rem; }
+  .hero-photo :global(picture), .hero-photo :global(img) { display: block; width: 100%; height: 100%; }
+  .hero-photo :global(img) { object-fit: cover; object-position: 50% 42%; }
+  /* leichter Soft-Mist-Schleier, damit das Foto zur hellen Farbwelt passt */
+  .hero-wash { position: absolute; inset: 0; background: var(--color-mist); opacity: 0.12; mix-blend-mode: multiply; pointer-events: none; }
+  .hero-cta { flex: none; }
 
-  /* Desktop: Foto in voller Höhe rechts, läuft nach links ins Dunkle aus */
+  /* Desktop: Text links, Foto rechts in voller Höhe, Ränder laufen in Soft Mist aus */
   @media (min-width: 1024px) {
     .hero-stage {
-      flex-direction: row;
-      align-items: center;
-      height: min(100svh, 980px);
-      min-height: 620px;
-      padding-top: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: 4vw;
+      height: min(100svh, 960px);
+      min-height: 640px;
+      padding: 6rem max(2rem, calc(50% - 36rem)) 2rem;
     }
+    .hero-copy { grid-column: 1; grid-row: 2; }
+    .hero-copy h1 { font-size: clamp(3rem, 5.2vw, 4.5rem); }
+    .hero-sub { margin-top: 1.25rem; font-size: 1.375rem; }
+    .hero-cta { grid-column: 1; grid-row: 3; margin-top: 2rem; }
     .hero-photo {
-      position: absolute;
-      inset-block: 0;
-      right: 0;
-      aspect-ratio: 1 / 1;
-      height: 100%;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+      grid-column: 2;
+      grid-row: 1 / -1;
+      margin: -6rem calc(-1 * max(2rem, calc(50vw - 36rem))) -2rem 0;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+      mask-composite: intersect;
     }
-    .hero-photo :global(img) { object-position: center; }
-    .hero-shade { background: rgb(26 34 30 / 0.12); }
-    .hero-copy { padding-block: 6rem 2rem; }
-    .hero-copy :global(h1) { font-size: clamp(3rem, 5.2vw, 4.5rem); }
-    .hero-copy :global(.type-sub) { font-size: 1.375rem; }
+    .hero-photo :global(img) { object-position: 50% 40%; }
   }
 </style>
