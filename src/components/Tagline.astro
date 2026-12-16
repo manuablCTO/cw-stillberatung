@@ -2,87 +2,99 @@
 import { Image } from 'astro:assets';
 import claraStill from '../assets/images/hero-clara.jpg';
 
-// Private Fotos (quadratisch, so hoch wie ein Großbuchstabe). TODO: echte Fotos von Clara einsetzen.
+// Private Fotos als U um den Satz (links, unten, rechts). TODO: echte Fotos von Clara einsetzen.
 const photos: { img?: ImageMetadata; pos?: string; tone: string }[] = [
   { img: claraStill, pos: '55% 38%', tone: 'bg-mist' },
   { tone: 'bg-rose' },
   { tone: 'bg-linen' },
   { tone: 'bg-sage' },
   { tone: 'bg-mist' },
+  { tone: 'bg-rose' },
+  { tone: 'bg-linen' },
+  { tone: 'bg-sage' },
 ];
+// Reihenfolge im U: links oben, links Mitte, unten 1 bis 4, rechts Mitte, rechts oben
+const slots = ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'r2', 'r1'];
 
-// Zeilen: [Text, Schnitt] oder Foto-Index als Zahl
-type Part = [string, 'th' | 'bd' | 'mark'] | number;
-const lines: (Part[] | 'strip')[] = [
+type Part = [string, 'th' | 'bd' | 'mark'];
+const lines: Part[][] = [
   [['Es gibt', 'th'], ['nicht', 'bd']],
   [['den einen', 'bd']],
   [['richtigen', 'th'], ['Weg.', 'bd']],
   [['Es gibt', 'th'], ['euren.', 'mark']],
-  'strip',
-  [['Und ich', 'th'], ['begleite', 'bd']],
-  [['euch dabei, ihn', 'th']],
-  [['mit', 'th'], ['Ruhe', 'bd'], ['und', 'th']],
-  [['Vertrauen', 'bd']],
-  [['zu finden.', 'th']],
 ];
 ---
 <section class="haltung-sec bg-milk" aria-label="Meine Haltung">
   <div class="container-page flex justify-center">
-   <div class="haltung-wrap">
-    <p class="haltung" data-words>
-      {lines.map((line) => line === 'strip' ? (
-        <span class="line strip" aria-hidden="true">
-          {photos.map((ph) => (
-            <span class={`snap ${ph.tone}`}>
-              {ph.img && <Image src={ph.img} alt="" widths={[120, 240]} sizes="6rem" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />}
-            </span>
-          ))}
-        </span>
-      ) : (
-        <span class="line">
-          {line.map((part, i) => (
-            <>
-              {typeof part === 'number' ? null : part[0].split(' ').map((w, j, arr) => (
-                <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
-              ))}
-              {i < line.length - 1 ? ' ' : ''}
-            </>
-          ))}
+    <div class="u-grid">
+      {photos.map((ph, i) => (
+        <span class={`snap ${ph.tone}`} style={`grid-area:${slots[i]}`} aria-hidden="true" data-reveal>
+          {ph.img && <Image src={ph.img} alt="" widths={[320, 480, 640]} sizes="16rem" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />}
         </span>
       ))}
-    </p>
-   </div>
+      <div class="u-text">
+        <p class="haltung" data-words>
+          {lines.map((line) => (
+            <span class="line">
+              {line.map((part, i) => (
+                <>
+                  {part[0].split(' ').map((w, j, arr) => (
+                    <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
+                  ))}
+                  {i < line.length - 1 ? ' ' : ''}
+                </>
+              ))}
+            </span>
+          ))}
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .haltung-sec { margin-top: -3rem; padding-block: 0 clamp(3rem, 9svh, 6rem); }
-  .haltung-sec > div { width: 100%; }
-  .haltung-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  /* Quadratische Fotos als U: Größe nach Breite und Höhe begrenzt, damit alles auf einen Bildschirm passt */
+  .u-grid {
+    --gap: clamp(0.5rem, 1.2vw, 1rem);
+    --s: min(calc((100vw - 2.5rem - 3 * var(--gap)) / 4), calc((100svh - 11rem - 2 * var(--gap)) / 3), 14rem);
+    display: grid;
+    grid-template-columns: repeat(4, var(--s));
+    grid-template-rows: repeat(3, var(--s));
+    grid-template-areas:
+      'l1 t t r1'
+      'l2 t t r2'
+      'b1 b2 b3 b4';
+    gap: var(--gap);
+  }
+  .snap { display: block; overflow: hidden; border-radius: calc(var(--s) * 0.06); }
+  .snap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .snap:nth-child(1) { --reveal-delay: 0ms; }
+  .snap:nth-child(2) { --reveal-delay: 60ms; }
+  .snap:nth-child(3) { --reveal-delay: 120ms; }
+  .snap:nth-child(4) { --reveal-delay: 180ms; }
+  .snap:nth-child(5) { --reveal-delay: 240ms; }
+  .snap:nth-child(6) { --reveal-delay: 300ms; }
+  .snap:nth-child(7) { --reveal-delay: 360ms; }
+  .snap:nth-child(8) { --reveal-delay: 420ms; }
+  .u-text {
+    grid-area: t;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .haltung {
-    width: min(100%, 9.6em);
     font-family: var(--font-heading);
-    /* Ganzer Satz passt immer auf einen Bildschirm: Größe nach Breite UND Höhe begrenzt */
-    font-size: clamp(1.6rem, min(9vw, 6svh), 5.4rem);
-    line-height: 1.16;
+    font-size: 14.5cqi;
+    line-height: 1.08;
     letter-spacing: -0.04em;
     text-align: center;
   }
   .line { display: block; }
-  .strip { display: flex; justify-content: center; gap: 0.24em; margin-block: 0.36em 0.44em; }
-  .strip .snap { width: 0.74em; height: 0.74em; }
   .th { font-weight: 220; }
   .bd { font-weight: 750; }
   .mark {
     background: linear-gradient(transparent 60%, color-mix(in srgb, var(--color-sage) 60%, transparent) 60% 92%, transparent 92%);
   }
-  .snap {
-    display: inline-block;
-    width: 0.74em;
-    height: 0.74em;
-    vertical-align: baseline;
-    border-radius: 0.06em;
-    overflow: hidden;
-  }
-  .snap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
