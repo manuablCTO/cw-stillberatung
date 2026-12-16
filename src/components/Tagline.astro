@@ -28,6 +28,8 @@ const lines: (Part[] | 'strip')[] = [
 ---
 <section class="haltung-sec bg-milk" aria-label="Meine Haltung">
   <div class="container-page flex justify-center">
+   <div class="haltung-wrap">
+    <p class="haltung-eyebrow">Meine Haltung</p>
     <p class="haltung" data-words>
       {lines.map((line) => line === 'strip' ? (
         <span class="line strip" aria-hidden="true">
@@ -50,23 +52,29 @@ const lines: (Part[] | 'strip')[] = [
         </span>
       ))}
     </p>
+    <p class="haltung-sig">Clara Weiland</p>
+   </div>
   </div>
 </section>
 
 <style>
   .haltung-sec { display: flex; align-items: center; min-height: 100svh; padding-block: calc(7rem + 3svh) 6svh; }
   .haltung-sec > div { width: 100%; }
+  .haltung-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .haltung-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; margin-bottom: clamp(1rem, 3svh, 2rem); }
+  .haltung-sig { display: flex; align-items: center; gap: 0.75rem; margin-top: clamp(1rem, 3svh, 2rem); font-size: 0.875rem; letter-spacing: 0.04em; opacity: 0.75; }
+  .haltung-sig::before, .haltung-sig::after { content: ''; width: 1.75rem; height: 1px; background: var(--color-sage); }
   .haltung {
     width: min(100%, 9.6em);
     font-family: var(--font-heading);
     /* Ganzer Satz passt immer auf einen Bildschirm: Größe nach Breite UND Höhe begrenzt */
-    font-size: clamp(1.6rem, min(9vw, 5.8svh), 5.4rem);
+    font-size: clamp(1.6rem, min(9vw, 5.4svh), 5.4rem);
     line-height: 1.16;
     letter-spacing: -0.04em;
     text-align: center;
   }
   .line { display: block; }
-  .strip { display: flex; justify-content: center; gap: 0.2em; margin-block: 0.32em 0.4em; }
+  .strip { display: flex; justify-content: center; gap: 0.24em; margin-block: 0.36em 0.44em; }
   .strip .snap { width: 0.74em; height: 0.74em; }
   .th { font-weight: 220; }
   .bd { font-weight: 750; }
