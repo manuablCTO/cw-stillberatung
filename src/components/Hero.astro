@@ -129,4 +129,13 @@ const trust = [
     }
     .hero-sub { font-size: 1.3125rem; margin: 0; }
   }
+  /* Tablets quer und hoch (iPad): Foto beginnt unter dem Header, damit der Kopf frei bleibt */
+  @media (min-width: 1024px) and (max-aspect-ratio: 3 / 2) {
+    .hero-stage { padding-top: 6.25rem; }
+    .hero-shade {
+      background:
+        linear-gradient(to bottom, var(--color-mist) 0%, rgb(220 228 215 / 0) 12%),
+        linear-gradient(to top, rgb(24 31 27 / 0.55) 0%, rgb(24 31 27 / 0) 45%);
+    }
+  }
 </style>
