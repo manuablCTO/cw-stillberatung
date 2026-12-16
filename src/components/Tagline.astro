@@ -2,19 +2,14 @@
 import { Image } from 'astro:assets';
 import claraStill from '../assets/images/hero-clara.jpg';
 
-// Private Fotos als U um den Satz (links, unten, rechts). TODO: echte Fotos von Clara einsetzen.
+// Fünf private Fotos im Polaroid-Stil, frei um den Satz verteilt. TODO: echte Fotos von Clara einsetzen.
 const photos: { img?: ImageMetadata; pos?: string; tone: string }[] = [
   { img: claraStill, pos: '55% 38%', tone: 'bg-mist' },
   { tone: 'bg-rose' },
   { tone: 'bg-linen' },
   { tone: 'bg-sage' },
   { tone: 'bg-mist' },
-  { tone: 'bg-rose' },
-  { tone: 'bg-linen' },
-  { tone: 'bg-sage' },
 ];
-// Reihenfolge im U: links oben, links Mitte, unten 1 bis 4, rechts Mitte, rechts oben
-const slots = ['l1', 'l2', 'b1', 'b2', 'b3', 'b4', 'r2', 'r1'];
 
 type Part = [string, 'th' | 'bd' | 'mark'];
 const lines: Part[][] = [
@@ -25,68 +20,51 @@ const lines: Part[][] = [
 ];
 ---
 <section class="haltung-sec bg-milk" aria-label="Meine Haltung">
-  <div class="container-page flex justify-center">
-    <div class="u-grid">
+  <div class="container-page">
+    <div class="stage">
       {photos.map((ph, i) => (
-        <span class={`snap ${ph.tone}`} style={`grid-area:${slots[i]}`} aria-hidden="true" data-reveal>
-          {ph.img && <Image src={ph.img} alt="" widths={[320, 480, 640]} sizes="16rem" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />}
-        </span>
+        <figure class={`polaroid p${i + 1}`} aria-hidden="true" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <span class={`pic ${ph.tone}`}>
+            {ph.img && <Image src={ph.img} alt="" widths={[240, 400]} sizes="13rem" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />}
+          </span>
+        </figure>
       ))}
-      <div class="u-text">
-        <p class="haltung" data-words>
-          {lines.map((line) => (
-            <span class="line">
-              {line.map((part, i) => (
-                <>
-                  {part[0].split(' ').map((w, j, arr) => (
-                    <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
-                  ))}
-                  {i < line.length - 1 ? ' ' : ''}
-                </>
-              ))}
-            </span>
-          ))}
-        </p>
-      </div>
+      <p class="haltung" data-words>
+        {lines.map((line) => (
+          <span class="line">
+            {line.map((part, i) => (
+              <>
+                {part[0].split(' ').map((w, j, arr) => (
+                  <><span class:list={['word', part[1] === 'th' ? 'th' : 'bd', { mark: part[1] === 'mark' && j === arr.length - 1 }]}>{w}</span>{j < arr.length - 1 ? ' ' : ''}</>
+                ))}
+                {i < line.length - 1 ? ' ' : ''}
+              </>
+            ))}
+          </span>
+        ))}
+      </p>
     </div>
   </div>
 </section>
 
 <style>
   .haltung-sec { margin-top: -3rem; padding-block: 0 clamp(3rem, 9svh, 6rem); }
-  /* Quadratische Fotos als U: Größe nach Breite und Höhe begrenzt, damit alles auf einen Bildschirm passt */
-  .u-grid {
-    --gap: clamp(0.5rem, 1.2vw, 1rem);
-    --s: min(calc((100vw - 2.5rem - 3 * var(--gap)) / 4), calc((100svh - 11rem - 2 * var(--gap)) / 3), 14rem);
-    display: grid;
-    grid-template-columns: repeat(4, var(--s));
-    grid-template-rows: repeat(3, var(--s));
-    grid-template-areas:
-      'l1 t t r1'
-      'l2 t t r2'
-      'b1 b2 b3 b4';
-    gap: var(--gap);
-  }
-  .snap { display: block; overflow: hidden; border-radius: calc(var(--s) * 0.06); }
-  .snap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .snap:nth-child(1) { --reveal-delay: 0ms; }
-  .snap:nth-child(2) { --reveal-delay: 60ms; }
-  .snap:nth-child(3) { --reveal-delay: 120ms; }
-  .snap:nth-child(4) { --reveal-delay: 180ms; }
-  .snap:nth-child(5) { --reveal-delay: 240ms; }
-  .snap:nth-child(6) { --reveal-delay: 300ms; }
-  .snap:nth-child(7) { --reveal-delay: 360ms; }
-  .snap:nth-child(8) { --reveal-delay: 420ms; }
-  .u-text {
-    grid-area: t;
-    container-type: inline-size;
+  /* Bühne: passt immer auf einen Bildschirm */
+  .stage {
+    position: relative;
+    margin-inline: auto;
+    width: min(100%, 72rem);
+    height: min(calc(100svh - 9rem), 36rem);
+    min-height: 28rem;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .haltung {
+    position: relative;
+    z-index: 1;
     font-family: var(--font-heading);
-    font-size: 14.5cqi;
+    font-size: clamp(1.9rem, min(9.6vw, 7svh), 5.5rem);
     line-height: 1.08;
     letter-spacing: -0.04em;
     text-align: center;
@@ -96,5 +74,40 @@ const lines: Part[][] = [
   .bd { font-weight: 750; }
   .mark {
     background: linear-gradient(transparent 60%, color-mix(in srgb, var(--color-sage) 60%, transparent) 60% 92%, transparent 92%);
+  }
+
+  /* Polaroid, modern: weißer Rahmen, breiter Rand unten, weicher Schatten */
+  .polaroid {
+    --size: clamp(5.5rem, 26vw, 8rem);
+    position: absolute;
+    margin: 0;
+    width: var(--size);
+    padding: calc(var(--size) * 0.06) calc(var(--size) * 0.06) calc(var(--size) * 0.2);
+    background: #fff;
+    border-radius: 0.3rem;
+    box-shadow: 0 1px 2px rgb(53 68 60 / 0.08), 0 18px 40px -18px rgb(53 68 60 / 0.35);
+    rotate: var(--r, 0deg);
+    transition: rotate 500ms var(--ease-soft), translate 500ms var(--ease-soft);
+  }
+  .polaroid:hover { rotate: 0deg; translate: 0 -4px; }
+  .pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0.125rem; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Handy: zwei oben, drei unten */
+  .p1 { --r: -7deg; top: 2%; left: 2%; }
+  .p2 { --r: 5deg; top: 5%; right: 3%; }
+  .p3 { --r: 4deg; bottom: 4%; left: 0; }
+  .p4 { --r: -3deg; bottom: 0; left: 50%; margin-left: calc(var(--size) / -2); }
+  .p5 { --r: 6deg; bottom: 5%; right: 1%; }
+
+  /* Ab Tablet/Desktop: rund um den Satz verteilt */
+  @media (min-width: 768px) {
+    .stage { height: min(calc(100svh - 9rem), 46rem); }
+    .polaroid { --size: clamp(7.5rem, min(15vw, 22svh), 12.5rem); }
+    .p1 { --r: -7deg; top: 2%; left: 3%; }
+    .p2 { --r: 5deg; top: 0; right: 9%; }
+    .p3 { --r: 3deg; top: auto; bottom: 4%; left: 10%; }
+    .p4 { --r: -5deg; bottom: 0; left: auto; right: 2%; margin-left: 0; }
+    .p5 { --r: 4deg; top: 38%; bottom: auto; right: auto; left: -1%; --size: clamp(6rem, min(11vw, 16svh), 9.5rem); }
   }
 </style>
