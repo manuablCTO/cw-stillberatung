@@ -43,13 +43,13 @@ const trust = [
 
   <ul class="container-page grid gap-3 py-10 sm:grid-cols-3 sm:gap-4 sm:py-14">
     {trust.map((t, i) => (
-      <li class="flex items-start gap-4 rounded-3xl bg-milk p-5 sm:p-6" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+      <li class="flex min-w-0 items-start gap-4 rounded-3xl bg-milk p-5 sm:flex-col sm:gap-3 sm:p-6 xl:flex-row xl:gap-4" data-reveal style={`--reveal-delay:${i * 80}ms`}>
         <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-mist text-ink">
           <Icon name={t.icon} class="size-6" />
         </span>
-        <span>
-          <span class="block font-heading text-lg font-medium tracking-[-0.02em]">{t.title}</span>
-          <span class="type-small block text-ink-soft">{t.text}</span>
+        <span class="min-w-0">
+          <span class="block font-heading text-lg font-medium tracking-[-0.02em] text-balance">{t.title}</span>
+          <span class="type-small mt-1 block text-pretty text-ink-soft">{t.text}</span>
         </span>
       </li>
     ))}
