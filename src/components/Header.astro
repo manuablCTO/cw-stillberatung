@@ -69,10 +69,8 @@ import { site, nav } from '../data/site';
       {nav.map((item, i) => (
         <li class="menu-item" style={`--i:${i}`}>
           <a href={item.href} data-section={item.href.split('#')[1]} class="menu-link group flex items-center gap-4 border-b border-ink/10 py-3.5">
-            <span class="w-6 text-xs font-medium tabular-nums text-ink/50">{String(i + 1).padStart(2, '0')}</span>
             <span class="flex-1 font-heading text-2xl font-medium tracking-[-0.02em] transition-transform duration-300 ease-soft group-hover:translate-x-1">{item.label}</span>
             <span class="menu-dot" aria-hidden="true"></span>
-            <Icon name="arrow-right" class="size-5 opacity-40 transition-opacity duration-300 group-hover:opacity-100" />
           </a>
         </li>
       ))}
@@ -81,7 +79,12 @@ import { site, nav } from '../data/site';
     <div class="menu-item mt-auto px-6 pt-10 pb-8" style={`--i:${nav.length}`}>
       <div class="rounded-3xl bg-mist p-5">
         <p class="font-heading text-lg font-medium tracking-[-0.02em]">Lass uns reden.</p>
-        <p class="type-small mt-1 text-ink-soft">Das 10 Minuten Erstgespräch ist kostenlos. In St.&nbsp;Ingbert, Saarbrücken und online.</p>
+        <p class="type-small mt-1 text-ink-soft">Das 10 Minuten Erstgespräch ist kostenlos, in St.&nbsp;Ingbert, Saarbrücken und online. So geht es los:</p>
+        <ol class="menu-steps type-small mt-3 grid gap-2">
+          <li><span>1</span>Melde dich per Telefon, E-Mail oder WhatsApp.</li>
+          <li><span>2</span>Füll den Anamnesebogen aus und schick ihn mir zurück.</li>
+          <li><span>3</span>Im kurzen Erstgespräch schauen wir, ob es für uns beide passt. Dann legen wir los.</li>
+        </ol>
         <div class="mt-4 grid gap-2.5">
           <a href={site.phoneHref} class="menu-link btn-primary w-full"><Icon name="phone" class="size-5" />Anrufen</a>
           <div class="grid grid-cols-2 gap-2.5">
@@ -137,6 +140,8 @@ import { site, nav } from '../data/site';
   }
   .close-btn:hover { background: var(--color-sage); }
   .close-btn:active { transform: scale(0.96); }
+  .menu-steps li { display: flex; gap: 0.625rem; align-items: flex-start; }
+  .menu-steps span { flex: none; display: flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; margin-top: 0.05rem; border-radius: 9999px; background: var(--color-milk); font-size: 0.6875rem; font-weight: 600; }
   .menu-wa { background-color: var(--color-milk); }
   .menu-wa:hover { background-color: var(--color-linen); }
   .menu-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-sage); opacity: 0; transform: scale(0.4); transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft); }
