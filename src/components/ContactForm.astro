@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+
+const topics = ['Stillvorbereitung', 'Erstes Anlegen', 'Wochenbett', 'Abpumpen und Beruf', 'Abstillen', 'Etwas anderes'];
 ---
 <section id="kontakt" class="section bg-mist">
   <div class="container-page">
@@ -37,7 +39,7 @@ import { site } from '../data/site';
     <!-- Formular -->
     <div id="formular" class="mx-auto mt-16 max-w-2xl scroll-mt-28 rounded-[2rem] bg-milk p-6 sm:p-10" data-reveal style="--reveal-delay:120ms">
       <h3 class="type-h3">Schreib mir eine Nachricht</h3>
-      <p class="type-small mt-2 text-ink-soft">Erzähl mir in deinen eigenen Worten, worum es geht. Ich antworte dir per E-Mail.</p>
+      <p class="type-small mt-2 text-ink-soft">Erzähl mir in deinen eigenen Worten, worum es geht. Ich melde mich per E-Mail oder rufe dich zurück, ganz wie du magst.</p>
       <form id="contact-form" class="mt-8 grid gap-5" novalidate data-key={site.web3formsKey}>
         <input type="hidden" name="subject" value="Neue Anfrage über cw-stillberatung.de" />
         <input type="hidden" name="from_name" value="CW Stillberatung Website" />
@@ -59,7 +61,23 @@ import { site } from '../data/site';
         <div class="field">
           <label for="cf-phone">Telefonnummer <span class="font-normal text-ink-soft">(optional)</span></label>
           <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          <p class="field-error" data-for="phone">Für einen Rückruf brauche ich deine Telefonnummer.</p>
         </div>
+        <fieldset class="field">
+          <legend class="mb-2 text-sm font-medium">Worum geht es? <span class="font-normal text-ink-soft">(optional, gern mehrere)</span></legend>
+          <div class="flex flex-wrap gap-2">
+            {topics.map((t) => (
+              <label class="chip"><input type="checkbox" name="thema" value={t} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend class="mb-2 text-sm font-medium">Wie darf ich mich melden?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip"><input type="radio" name="rueckmeldung" value="Per E-Mail" checked /><span>Per E-Mail</span></label>
+            <label class="chip"><input type="radio" name="rueckmeldung" value="Ruf mich gern an" /><span>Ruf mich gern an</span></label>
+          </div>
+        </fieldset>
         <div class="field">
           <label for="cf-message">Nachricht <span aria-hidden="true">*</span></label>
           <textarea id="cf-message" name="message" rows="5" required placeholder="Wie alt ist dein Baby, und wobei wünschst du dir Unterstützung?"></textarea>
@@ -88,6 +106,12 @@ import { site } from '../data/site';
           <p id="cf-status" class="type-small" role="status" aria-live="polite"></p>
         </div>
       </form>
+      <div id="cf-success" class="mt-8 hidden rounded-[1.5rem] bg-mist p-6 text-center sm:p-10" tabindex="-1">
+        <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-milk text-ink"><Icon name="heart" class="size-8" /></span>
+        <h4 class="type-h3 mt-5">Danke, <span id="cf-success-name">deine Nachricht</span> ist angekommen.</h4>
+        <p class="type-body mx-auto mt-3 max-w-md text-ink-soft">Ich melde mich so bald wie möglich bei dir. Wenn es dringend ist, ruf mich gern an.</p>
+        <button type="button" id="cf-again" class="btn-secondary mt-6">Neue Nachricht schreiben</button>
+      </div>
     </div>
   </div>
 </section>
@@ -122,6 +146,21 @@ import { site } from '../data/site';
     border-color: var(--color-ink);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 50%, transparent);
   }
+  .field fieldset, fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-flex; align-items: center;
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    font-size: 0.875rem; line-height: 1.25rem;
+    background: color-mix(in srgb, var(--color-linen) 55%, white);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+    transition: background-color 200ms var(--ease-soft), border-color 200ms var(--ease-soft), color 200ms var(--ease-soft);
+  }
+  .chip:hover span { border-color: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+  .chip input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-milk); }
+  .chip input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 60%, transparent); }
   .code-box {
     width: 11rem; height: 3.5rem;
     border-radius: 0.875rem;
@@ -161,6 +200,12 @@ import { site } from '../data/site';
     const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
     const label = btn.querySelector('.btn-label')!;
     const startedAt = Date.now();
+    const success = document.getElementById('cf-success')!;
+    document.getElementById('cf-again')!.addEventListener('click', () => {
+      success.classList.add('hidden');
+      form.hidden = false;
+      (form.querySelector('[name="name"]') as HTMLInputElement).focus();
+    });
     let answer = '';
 
     // Code wird als Bild gezeichnet (nicht als Text im HTML), damit einfache Bots ihn nicht auslesen
@@ -202,7 +247,7 @@ import { site } from '../data/site';
     codeInput.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 4); });
 
     const setError = (name: string, on: boolean) => {
-      const el = form.querySelector(`[name="${name}"]`)?.closest('.field');
+      const el = form.querySelector(`[data-for="${name}"]`)?.closest('.field') ?? form.querySelector(`[name="${name}"]`)?.closest('.field');
       el?.classList.toggle('has-error', on);
       form.querySelector(`[name="${name}"]`)?.setAttribute('aria-invalid', String(on));
     };
@@ -213,6 +258,7 @@ import { site } from '../data/site';
         name: !String(d.get('name') || '').trim(),
         email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.get('email') || '').trim()),
         message: !String(d.get('message') || '').trim(),
+        phone: d.get('rueckmeldung') === 'Ruf mich gern an' && String(d.get('phone') || '').replace(/\D/g, '').length < 6,
         captcha: String(d.get('captcha') || '').trim() !== answer,
       };
       Object.entries(errors).forEach(([k, v]) => setError(k, v));
@@ -225,6 +271,7 @@ import { site } from '../data/site';
     form.addEventListener('input', (e) => {
       const t = e.target as HTMLInputElement;
       t.closest('.field')?.classList.remove('has-error');
+      if (t.name === 'rueckmeldung') setError('phone', false);
     });
 
     form.addEventListener('submit', async (e) => {
@@ -236,6 +283,10 @@ import { site } from '../data/site';
       if (data.get('botcheck')) return; // Honeypot ausgefüllt: still verwerfen
       if (Date.now() - startedAt < 3000) return; // in unter 3 Sekunden ausgefüllt: sehr wahrscheinlich ein Bot
       data.delete('captcha');
+      const themen = data.getAll('thema').join(', ');
+      data.delete('thema');
+      if (themen) data.append('thema', themen);
+      data.set('subject', `Neue Anfrage von ${String(data.get('name')).trim()}${themen ? ` (${themen})` : ''}`);
 
       const key = form.dataset.key;
       if (!key) {
@@ -254,9 +305,13 @@ import { site } from '../data/site';
         });
         const json = await res.json();
         if (res.ok && json.success) {
+          const first = String(data.get('name') || '').trim().split(/\s+/)[0];
+          document.getElementById('cf-success-name')!.textContent = first ? `${first}, deine Nachricht` : 'deine Nachricht';
           form.reset();
           newCaptcha();
-          status.textContent = 'Danke, deine Nachricht ist angekommen. Ich melde mich so bald wie möglich bei dir.';
+          form.hidden = true;
+          success.classList.remove('hidden');
+          success.focus();
         } else {
           throw new Error(json.message);
         }
