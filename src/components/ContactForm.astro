@@ -66,9 +66,16 @@ import { site } from '../data/site';
           <p class="field-error" data-for="message">Bitte schreib mir kurz, worum es geht.</p>
         </div>
         <div class="field">
-          <label for="cf-captcha">Anti-Bot-Code: Wie viel ist <span id="cf-question" class="font-semibold">…</span>? <span aria-hidden="true">*</span></label>
-          <input id="cf-captcha" name="captcha" type="text" inputmode="numeric" autocomplete="off" required class="max-w-40" />
-          <p class="field-error" data-for="captcha">Das Ergebnis stimmt leider nicht. Versuch es noch einmal.</p>
+          <label for="cf-captcha">Sicherheitscode: Tippe die 4 Zahlen ab <span aria-hidden="true">*</span></label>
+          <div class="flex flex-wrap items-center gap-3">
+            <canvas id="cf-code" class="code-box" width="176" height="56" role="img" aria-label="Sicherheitscode mit vier Zahlen"></canvas>
+            <button type="button" id="cf-refresh" class="code-refresh" aria-label="Neuen Code anzeigen" title="Neuen Code anzeigen">
+              <Icon name="arrow-clockwise" class="size-5" />
+            </button>
+            <input id="cf-captcha" name="captcha" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required placeholder="0000" class="code-input" />
+          </div>
+          <p class="field-error" data-for="captcha">Der Code stimmt leider nicht. Ich habe dir einen neuen erstellt.</p>
+          <p class="type-small text-ink-soft">Code schlecht lesbar? Tipp auf die Pfeile für einen neuen.</p>
         </div>
         <p class="type-small text-ink-soft">
           Mit dem Absenden stimmst du zu, dass deine Angaben zur Bearbeitung deiner Anfrage verwendet werden. Mehr dazu in der <a href="/datenschutz" class="underline underline-offset-4">Datenschutzerklärung</a>.
@@ -115,6 +122,30 @@ import { site } from '../data/site';
     border-color: var(--color-ink);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 50%, transparent);
   }
+  .code-box {
+    width: 11rem; height: 3.5rem;
+    border-radius: 0.875rem;
+    background: var(--color-mist);
+    user-select: none;
+  }
+  .code-refresh {
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem;
+    border-radius: 999px;
+    background: var(--color-linen);
+    color: var(--color-ink);
+    transition: background-color 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+  }
+  .code-refresh:hover { background: color-mix(in srgb, var(--color-linen) 70%, var(--color-sage)); }
+  .code-refresh:active { transform: scale(0.94) rotate(-30deg); }
+  .code-refresh:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .field input.code-input {
+    width: 8rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.35em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
   .field-error { display: none; font-size: 0.8125rem; color: #8a3b3b; }
   .field.has-error .field-error { display: block; }
   .field.has-error input, .field.has-error textarea { border-color: #8a3b3b; }
@@ -124,18 +155,51 @@ import { site } from '../data/site';
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (form) {
     const status = document.getElementById('cf-status')!;
-    const question = document.getElementById('cf-question')!;
+    const canvas = document.getElementById('cf-code') as HTMLCanvasElement;
+    const refresh = document.getElementById('cf-refresh')!;
+    const codeInput = form.querySelector('[name="captcha"]') as HTMLInputElement;
     const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
     const label = btn.querySelector('.btn-label')!;
-    let answer = 0;
+    const startedAt = Date.now();
+    let answer = '';
 
-    const newCaptcha = () => {
-      const a = 2 + Math.floor(Math.random() * 8);
-      const b = 1 + Math.floor(Math.random() * 9);
-      answer = a + b;
-      question.textContent = `${a} + ${b}`;
+    // Code wird als Bild gezeichnet (nicht als Text im HTML), damit einfache Bots ihn nicht auslesen
+    const drawCode = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const w = 176, h = 56;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d')!;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+      const css = getComputedStyle(document.documentElement);
+      const ink = css.getPropertyValue('--color-ink').trim() || '#35443C';
+      const sage = css.getPropertyValue('--color-sage').trim() || '#A4B29E';
+      const rose = css.getPropertyValue('--color-rose').trim() || '#DCC7CE';
+      // leichte Störlinien
+      for (const [col, lw] of [[sage, 2], [rose, 1.5]] as const) {
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+        ctx.moveTo(6, 10 + Math.random() * 36);
+        ctx.bezierCurveTo(50, Math.random() * h, 120, Math.random() * h, w - 6, 10 + Math.random() * 36);
+        ctx.stroke();
+      }
+      answer = Array.from({ length: 4 }, () => String(Math.floor(Math.random() * 10))).join('');
+      ctx.fillStyle = ink;
+      ctx.textBaseline = 'middle';
+      [...answer].forEach((digit, i) => {
+        ctx.save();
+        ctx.translate(30 + i * 39 + (Math.random() * 6 - 3), h / 2 + (Math.random() * 8 - 4));
+        ctx.rotate((Math.random() - 0.5) * 0.5);
+        ctx.font = `${600 + Math.round(Math.random()) * 100} ${26 + Math.round(Math.random() * 4)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(digit, 0, 0);
+        ctx.restore();
+      });
     };
-    newCaptcha();
+    const newCaptcha = () => { drawCode(); codeInput.value = ''; };
+    document.fonts?.ready.then(drawCode);
+    drawCode();
+    refresh.addEventListener('click', () => { newCaptcha(); codeInput.focus(); });
+    codeInput.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 4); });
 
     const setError = (name: string, on: boolean) => {
       const el = form.querySelector(`[name="${name}"]`)?.closest('.field');
@@ -149,10 +213,11 @@ import { site } from '../data/site';
         name: !String(d.get('name') || '').trim(),
         email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.get('email') || '').trim()),
         message: !String(d.get('message') || '').trim(),
-        captcha: Number(String(d.get('captcha') || '').trim()) !== answer,
+        captcha: String(d.get('captcha') || '').trim() !== answer,
       };
       Object.entries(errors).forEach(([k, v]) => setError(k, v));
       const first = Object.entries(errors).find(([, v]) => v);
+      if (errors.captcha) newCaptcha();
       if (first) (form.querySelector(`[name="${first[0]}"]`) as HTMLElement)?.focus();
       return !first;
     };
@@ -169,6 +234,7 @@ import { site } from '../data/site';
 
       const data = new FormData(form);
       if (data.get('botcheck')) return; // Honeypot ausgefüllt: still verwerfen
+      if (Date.now() - startedAt < 3000) return; // in unter 3 Sekunden ausgefüllt: sehr wahrscheinlich ein Bot
       data.delete('captcha');
 
       const key = form.dataset.key;
@@ -195,7 +261,7 @@ import { site } from '../data/site';
           throw new Error(json.message);
         }
       } catch {
-        status.textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt per E-Mail.';
+        status.textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal oder melde dich per Telefon oder WhatsApp.';
       } finally {
         btn.disabled = false;
         label.textContent = 'Nachricht senden';
